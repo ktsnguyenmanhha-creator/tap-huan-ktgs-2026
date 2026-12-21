@@ -1,0 +1,3075 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#7F1D1D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="KTGS 2026" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Tập huấn Nghiệp vụ Kiểm tra Đảng 2026 | Micro-Learning Studio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --crimson-900: #7F1D1D;
+      --crimson-800: #991B1B;
+      --crimson-700: #B91C1C;
+      --gold-600: #B45309;
+      --gold-500: #D97706;
+      --surface-bg: #F8FAFC;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--surface-bg);
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+    /* 3D Flashcard Flip (Grid-stacked: auto-height, zero text clipping on mobile) */
+    .perspective-1000 {
+      perspective: 1400px;
+    }
+    .flashcard-inner {
+      position: relative;
+      display: grid;
+      width: 100%;
+      min-height: 320px;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flashcard-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      grid-area: 1 / 1;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 320px;
+    }
+    .flashcard-back {
+      transform: rotateY(180deg);
+    }
+    /* Smooth scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+    .tab-btn[aria-selected="true"] {
+      background-color: #991B1B;
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(153, 27, 27, 0.25);
+    }
+    .tab-btn[aria-selected="false"] {
+      color: #334155;
+      background-color: transparent;
+    }
+    .tab-btn[aria-selected="false"]:hover {
+      background-color: #F1F5F9;
+      color: #0F172A;
+    }
+    @keyframes targetPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(180, 83, 9, 0); }
+      40% { box-shadow: 0 0 0 4px rgba(180, 83, 9, 0.35); }
+    }
+    .target-highlight {
+      animation: targetPulse 1.4s ease-in-out 2;
+      border-color: #D97706 !important;
+    }
+    html.font-large { font-size: 17px; }
+    html.font-xlarge { font-size: 18.5px; }
+
+    /* Dark Mode (eye-friendly evening study) */
+    html.dark body {
+      background-color: #0F172A;
+      color: #F1F5F9;
+    }
+    html.dark .bg-white,
+    html.dark .bg-white\/90 {
+      background-color: #1E293B !important;
+      color: #F1F5F9;
+    }
+    html.dark .bg-slate-50,
+    html.dark .bg-slate-50\/40,
+    html.dark .bg-slate-50\/60,
+    html.dark .bg-slate-50\/80 {
+      background-color: #0F172A !important;
+    }
+    html.dark .bg-slate-100 {
+      background-color: #334155 !important;
+      color: #E2E8F0 !important;
+    }
+    html.dark .border-slate-200,
+    html.dark .border-slate-100 {
+      border-color: #334155 !important;
+    }
+    html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+    html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+      border-color: #334155 !important;
+    }
+    html.dark .text-slate-900,
+    html.dark .text-slate-800 {
+      color: #F8FAFC !important;
+    }
+    html.dark .text-slate-700,
+    html.dark .text-slate-600 {
+      color: #CBD5E1 !important;
+    }
+    html.dark .text-slate-500,
+    html.dark .text-slate-400 {
+      color: #94A3B8 !important;
+    }
+    html.dark .flashcard-back {
+      background: linear-gradient(135deg, #272219 0%, #1E293B 100%) !important;
+      border-color: #B45309 !important;
+    }
+    html.dark input,
+    html.dark textarea,
+    html.dark select {
+      background-color: #0F172A !important;
+      color: #F8FAFC !important;
+      border-color: #475569 !important;
+    }
+    html.dark .tab-btn[aria-selected="false"] {
+      color: #CBD5E1 !important;
+    }
+    html.dark .tab-btn[aria-selected="false"]:hover {
+      background-color: #334155 !important;
+      color: #FFFFFF !important;
+    }
+    html.dark .bg-amber-50,
+    html.dark .bg-amber-50\/40 {
+      background-color: rgba(180, 83, 9, 0.2) !important;
+      color: #FDE68A !important;
+    }
+    html.dark .text-amber-950,
+    html.dark .text-amber-900 {
+      color: #FDE68A !important;
+    }
+    html.dark .text-red-900,
+    html.dark .text-red-800 {
+      color: #FCA5A5 !important;
+    }
+    html.dark .bg-red-50,
+    html.dark .bg-red-50\/30 {
+      background-color: rgba(153, 27, 27, 0.25) !important;
+    }
+
+    /* Clean A4 Print Layout */
+    @media print {
+      header, #btn-jump-case-1, #btn-open-quiz, #btn-print-report, #toast, #reset-modal, #import-modal, #fc-editor-modal, #case-editor-modal, #quick-search-modal, #quiz-modal, .timer-preset, #btn-timer-toggle, #btn-timer-reset {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      main {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      section#panel-roadmap {
+        display: block !important;
+      }
+      .shadow-sm, .shadow-md {
+        box-shadow: none !important;
+      }
+      footer#app-footer {
+        display: block !important;
+        margin-top: 16px !important;
+        padding-top: 10px !important;
+        border-top: 1px solid #cbd5e1 !important;
+        background: transparent !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="bg-gradient-to-r from-[#7F1D1D] via-[#991B1B] to-[#7F1D1D] text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap lg:flex-nowrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-300/40 flex items-center justify-center shrink-0">
+          <i data-lucide="shield-check" class="w-6 h-6 text-amber-300"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">Tập huấn Nghiệp vụ Kiểm tra Đảng 2026</h1>
+          <p class="text-xs text-red-100/90 truncate">Nguồn chính thống hiệu lực 12/2026 • KTGS (225, 662, 207, 212) • Cán bộ (377, 366) • TSTN (164/NĐ-CP, 56, 230)</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
+        <button id="btn-open-quick-search" type="button" class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 border border-white/20 px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer" title="Tìm kiếm nhanh toàn ứng dụng (Ctrl+K)">
+          <i data-lucide="search" class="w-3.5 h-3.5"></i>
+          <span class="hidden md:inline">Tìm nhanh</span>
+          <kbd class="hidden md:inline text-[10px] bg-white/15 px-1.5 py-0.5 rounded">Ctrl K</kbd>
+        </button>
+        <div id="header-streak-badge" class="hidden sm:flex items-center gap-1.5 bg-white/10 border border-white/20 px-3 py-1.5 rounded-lg text-xs font-medium">
+          <i data-lucide="flame" class="w-4 h-4 text-amber-300"></i>
+          <span id="streak-text">0 hoạt động</span>
+        </div>
+        <button id="btn-dark-mode" type="button" class="inline-flex items-center justify-center bg-white/10 hover:bg-white/20 border border-white/20 p-1.5 rounded-lg text-xs font-medium transition cursor-pointer" title="Chế độ Sáng / Tối">
+          <i id="dark-mode-icon" data-lucide="moon" class="w-4 h-4"></i>
+        </button>
+        <button id="btn-font-scale" type="button" class="inline-flex items-center gap-1 bg-white/10 hover:bg-white/20 border border-white/20 px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer" title="Đổi cỡ chữ đọc (Bình thường / Lớn / Rất lớn)">
+          <span id="font-scale-label">A</span>
+        </button>
+        <button id="btn-export-progress" type="button" class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 border border-white/20 px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer" title="Sao chép / Tải xuống tiến độ (JSON)">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span class="hidden xl:inline">Xuất</span>
+        </button>
+        <button id="btn-open-import" type="button" class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 border border-white/20 px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer" title="Khôi phục tiến độ từ JSON">
+          <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+          <span class="hidden xl:inline">Nhập</span>
+        </button>
+        <button id="btn-open-reset" type="button" class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-red-950/60 border border-white/20 px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer" title="Đặt lại toàn bộ tiến độ">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          <span class="hidden xl:inline">Đặt lại</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="bg-white border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <nav class="flex items-center gap-1.5 py-2 overflow-x-auto" role="tablist" aria-label="Phân hệ tập huấn">
+          <button type="button" role="tab" data-tab="roadmap" aria-selected="true" class="tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">
+            <i data-lucide="map" class="w-4 h-4"></i>
+            <span>Lộ trình 4 tuần</span>
+          </button>
+          <button type="button" role="tab" data-tab="diff" aria-selected="false" class="tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">
+            <i data-lucide="git-compare" class="w-4 h-4"></i>
+            <span>So sánh Cũ – Mới</span>
+          </button>
+          <button type="button" role="tab" data-tab="flashcards" aria-selected="false" class="tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">
+            <i data-lucide="layers" class="w-4 h-4"></i>
+            <span>Thẻ ghi nhớ 3D</span>
+          </button>
+          <button type="button" role="tab" data-tab="cases" aria-selected="false" class="tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">
+            <i data-lucide="briefcase" class="w-4 h-4"></i>
+            <span>Tình huống thực chiến</span>
+          </button>
+          <button type="button" role="tab" data-tab="library" aria-selected="false" class="tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">
+            <i data-lucide="book-open" class="w-4 h-4"></i>
+            <span>Tra cứu Văn bản</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- TAB 1: ROADMAP & DAILY HUB -->
+    <section id="panel-roadmap" class="space-y-6">
+      <!-- KPI + Daily Timer Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Tiến độ lộ trình</span>
+            <span class="w-8 h-8 rounded-lg bg-red-50 text-red-700 flex items-center justify-center"><i data-lucide="check-circle-2" class="w-4 h-4"></i></span>
+          </div>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="kpi-lessons" class="text-2xl font-bold text-slate-900">0/15</span>
+            <span id="kpi-lessons-pct" class="text-xs font-semibold text-red-700 bg-red-50 px-2 py-0.5 rounded-full">0%</span>
+          </div>
+          <div class="mt-3 w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+            <div id="bar-lessons" class="bg-red-700 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Thẻ ghi nhớ 3D</span>
+            <span class="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center"><i data-lucide="sparkles" class="w-4 h-4"></i></span>
+          </div>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="kpi-cards" class="text-2xl font-bold text-slate-900">0/18</span>
+            <span class="text-xs text-slate-500">đã thuộc</span>
+          </div>
+          <div class="mt-3 w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+            <div id="bar-cards" class="bg-amber-600 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Tình huống thực chiến</span>
+            <span class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center"><i data-lucide="award" class="w-4 h-4"></i></span>
+          </div>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="kpi-cases" class="text-2xl font-bold text-slate-900">0/9</span>
+            <span id="kpi-cases-acc" class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">Chưa giải</span>
+          </div>
+          <div class="mt-3 w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+            <div id="bar-cases" class="bg-emerald-600 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Daily Micro-Learning Timer -->
+        <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-amber-300">Phiên học hằng ngày</span>
+            <div class="flex gap-1">
+              <button type="button" data-preset="5" class="timer-preset text-[11px] px-1.5 py-0.5 rounded bg-white/10 hover:bg-white/20 cursor-pointer">5p</button>
+              <button type="button" data-preset="15" class="timer-preset text-[11px] px-1.5 py-0.5 rounded bg-amber-500 text-slate-950 font-bold cursor-pointer">15p</button>
+              <button type="button" data-preset="20" class="timer-preset text-[11px] px-1.5 py-0.5 rounded bg-white/10 hover:bg-white/20 cursor-pointer">20p</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between mt-2">
+            <span id="timer-display" class="text-3xl font-mono font-bold tracking-tight">15:00</span>
+            <div class="flex items-center gap-1.5">
+              <button id="btn-timer-toggle" type="button" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition cursor-pointer">Bắt đầu</button>
+              <button id="btn-timer-reset" type="button" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition cursor-pointer" title="Đặt lại đồng hồ">
+                <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chart + Quick Guide -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Biểu đồ năng lực theo 4 trụ cột nghiệp vụ</h2>
+              <p class="text-xs text-slate-500">Tự động cập nhật khi đồng chí hoàn thành bài học, thuộc thẻ ghi nhớ hoặc giải đúng tình huống.</p>
+            </div>
+            <span class="text-xs font-medium text-red-800 bg-red-50 border border-red-100 px-2.5 py-1 rounded-full">Thang đo 0–100%</span>
+          </div>
+          <div class="relative h-64">
+            <canvas id="masteryChart"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-red-800 bg-red-50 px-2.5 py-1 rounded-full">
+                <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i>
+                <span>Mục tiêu hôm nay</span>
+              </div>
+              <span id="daily-date-label" class="text-xs font-medium text-slate-500"></span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 mb-3">Chu trình học 15 phút mỗi ngày</h3>
+            <div id="daily-mission-list" class="space-y-2.5 text-sm text-slate-700"></div>
+          </div>
+          <div class="mt-5 flex flex-col gap-2">
+            <button id="btn-jump-case-1" type="button" class="w-full inline-flex items-center justify-center gap-2 bg-red-800 hover:bg-red-900 text-white text-sm font-semibold py-2.5 px-4 rounded-xl transition cursor-pointer">
+              <span id="btn-next-action-label">Bắt đầu phiên học hôm nay</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+            <button id="btn-open-quiz" type="button" class="w-full inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold py-2 px-4 rounded-xl transition cursor-pointer">
+              <i data-lucide="timer" class="w-4 h-4 text-amber-400"></i>
+              <span>Thi thử nhanh (5 câu / 5 phút)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Week Curriculum -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Lộ trình 4 tuần chuyên sâu (15 chuyên đề)</h2>
+            <p class="text-xs text-slate-500">Nhấn vào ô tròn để đánh dấu hoàn thành hoặc mở ghi chú cá nhân</p>
+          </div>
+          <button id="btn-print-report" type="button" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 px-3 py-2 rounded-xl shadow-xs transition cursor-pointer">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+            <span>In báo cáo tiến độ</span>
+          </button>
+        </div>
+        <div id="roadmap-weeks-container" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DIFF COMPARATOR -->
+    <section id="panel-diff" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
+        <div id="diff-filters" class="flex flex-wrap gap-1.5"></div>
+        <div class="relative w-full sm:w-72">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input id="diff-search" type="text" placeholder="Tìm từ khóa (VD: 662, chuyển tiếp, AI)..." class="w-full pl-9 pr-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-700/30 focus:border-red-700" />
+        </div>
+      </div>
+      <div id="diff-cards-container" class="grid grid-cols-1 gap-5"></div>
+    </section>
+
+    <!-- TAB 3: 3D FLASHCARDS & EDITOR STUDIO -->
+    <section id="panel-flashcards" class="hidden space-y-5">
+      <!-- Top Bar: Mode Switcher + Actions -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200">
+            <button type="button" id="btn-fc-mode-study" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-white text-red-800 shadow-xs flex items-center gap-1.5">
+              <i data-lucide="layers" class="w-4 h-4"></i>
+              <span>Học lật 3D</span>
+            </button>
+            <button type="button" id="btn-fc-mode-manage" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900 flex items-center gap-1.5">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+              <span>Biên tập bộ thẻ</span>
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-fc-add" type="button" class="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-red-800 hover:bg-red-900 px-3.5 py-2 rounded-xl transition cursor-pointer shadow-xs">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>Thêm thẻ mới</span>
+            </button>
+            <button id="btn-shuffle-cards" type="button" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 px-3 py-2 rounded-xl transition cursor-pointer">
+              <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+              <span class="hidden sm:inline">Xáo trộn</span>
+            </button>
+            <span id="flashcard-counter" class="text-xs font-semibold text-slate-700 bg-slate-100 px-3 py-2 rounded-xl">Thẻ 1 / 18</span>
+          </div>
+        </div>
+
+        <!-- Filters + Search -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-3 border-t border-slate-100">
+          <div id="flashcard-filters" class="flex flex-wrap gap-1.5"></div>
+          <div class="relative w-full lg:w-64">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="fc-search-input" type="text" placeholder="Tìm câu hỏi, điều khoản..." class="w-full pl-9 pr-3 py-1.5 text-xs sm:text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-700/20 focus:border-red-700" />
+          </div>
+        </div>
+
+        <!-- Mini Mastery Progress Strip -->
+        <div class="space-y-2 pt-1">
+          <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden flex">
+            <div id="fc-prog-mastered" class="bg-emerald-500 h-full transition-all duration-300" style="width:0%"></div>
+            <div id="fc-prog-review" class="bg-amber-400 h-full transition-all duration-300" style="width:0%"></div>
+            <div id="fc-prog-hard" class="bg-rose-500 h-full transition-all duration-300" style="width:0%"></div>
+          </div>
+          <div id="fc-stats-strip" class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] sm:text-xs font-medium text-slate-600"></div>
+        </div>
+      </div>
+
+      <!-- STUDY VIEW (3D FLIP) -->
+      <div id="fc-study-view" class="max-w-3xl mx-auto space-y-4">
+        <div id="flashcard-empty" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2">
+          <p class="text-slate-700 font-semibold">Không tìm thấy thẻ nào phù hợp.</p>
+          <p class="text-xs text-slate-500">Đồng chí hãy xóa từ khóa tìm kiếm, đổi bộ lọc hoặc bấm "Thêm thẻ mới".</p>
+        </div>
+
+        <div id="flashcard-stage" class="perspective-1000">
+          <div id="flashcard-inner" class="flashcard-inner cursor-pointer" role="button" tabindex="0" aria-label="Nhấn để lật thẻ ghi nhớ">
+            <!-- Front -->
+            <div class="flashcard-face bg-white rounded-2xl border-2 border-slate-200 hover:border-red-200 shadow-md p-5 sm:p-8 transition">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span id="fc-pillar-badge" class="text-[11px] font-bold uppercase tracking-wider text-red-800 bg-red-50 px-2.5 py-1 rounded-full"></span>
+                  <span id="fc-origin-badge" class="hidden text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200"></span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span id="fc-status-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Chưa ôn</span>
+                  <button type="button" id="btn-fc-edit-current" class="p-1.5 rounded-lg text-slate-400 hover:text-red-800 hover:bg-red-50 transition cursor-pointer" title="Biên tập thẻ này">
+                    <i data-lucide="pencil" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="my-6 text-center">
+                <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-400 mb-2">Câu hỏi kiểm tra nhanh</p>
+                <h3 id="fc-question" class="text-base sm:text-xl font-bold text-slate-900 leading-relaxed"></h3>
+              </div>
+              <div class="flex items-center justify-center gap-2 text-xs font-medium text-slate-500 pt-2 border-t border-slate-100">
+                <i data-lucide="rotate-cw" class="w-3.5 h-3.5 text-red-700"></i>
+                <span>Chạm thẻ (hoặc Space) để lật xem đáp án • Phím 1/2/3 để chấm nhanh</span>
+              </div>
+            </div>
+            <!-- Back -->
+            <div class="flashcard-face flashcard-back bg-gradient-to-br from-[#FFFBEB] to-white rounded-2xl border-2 border-amber-300 shadow-md p-5 sm:p-8">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-amber-200/70">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-900 bg-amber-100 px-2.5 py-1 rounded-full">Đáp án chuẩn nghiệp vụ</span>
+                <span id="fc-source" class="text-xs font-semibold text-red-900 flex items-center gap-1"></span>
+              </div>
+              <div class="my-4 space-y-3 flex-1 flex flex-col justify-center">
+                <p id="fc-answer" class="text-sm sm:text-base text-slate-800 leading-relaxed font-medium"></p>
+                <div id="fc-tip-box" class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 leading-relaxed"></div>
+              </div>
+              <div class="flex items-center justify-center gap-2 text-xs font-medium text-slate-500 pt-2 border-t border-amber-200/60">
+                <i data-lucide="rotate-cw" class="w-3.5 h-3.5 text-amber-700"></i>
+                <span>Nhấn lại để quay về mặt trước</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flashcard Controls -->
+        <div id="flashcard-controls" class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <button id="btn-fc-prev" type="button" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i> Trước
+            </button>
+            <button id="btn-fc-flip" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Lật thẻ
+            </button>
+            <button id="btn-fc-next" type="button" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer">
+              Sau <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div class="flex items-center gap-1.5 flex-wrap justify-center">
+            <button type="button" data-rate="hard" class="fc-rate-btn px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold cursor-pointer">1. Chưa nhớ</button>
+            <button type="button" data-rate="review" class="fc-rate-btn px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold cursor-pointer">2. Cần ôn</button>
+            <button type="button" data-rate="mastered" class="fc-rate-btn px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-semibold cursor-pointer">3. Đã thuộc</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MANAGE / EDITOR VIEW (ALL CARDS LIST) -->
+      <div id="fc-manage-view" class="hidden space-y-3">
+        <div id="fc-manage-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CASE STUDY SIMULATOR -->
+    <section id="panel-cases" class="hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Case List -->
+        <aside class="lg:col-span-4 space-y-2.5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <div class="flex items-start justify-between gap-2 mb-1">
+              <h2 class="text-sm font-bold text-slate-900">Danh sách tình huống</h2>
+              <button id="btn-case-add" type="button" class="inline-flex items-center gap-1 text-[11px] font-semibold text-white bg-red-800 hover:bg-red-900 px-2.5 py-1 rounded-lg transition cursor-pointer shrink-0">
+                <i data-lucide="plus" class="w-3 h-3"></i> Thêm
+              </button>
+            </div>
+            <p class="text-xs text-slate-500 mb-3">Chọn tình huống mẫu hoặc tự thêm vụ việc giả định từ địa bàn (ẩn danh).</p>
+            <div id="case-list" class="space-y-2"></div>
+          </div>
+        </aside>
+
+        <!-- Case Workbench -->
+        <div class="lg:col-span-8">
+          <div id="case-workbench" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: QUICK REFERENCE LIBRARY -->
+    <section id="panel-library" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
+        <div id="library-filters" class="flex flex-wrap gap-1.5"></div>
+        <div class="relative w-full sm:w-72">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input id="library-search" type="text" placeholder="Tra số hiệu, ngày ban hành..." class="w-full pl-9 pr-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-700/30 focus:border-red-700" />
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-600">
+                <th class="py-3.5 px-4">Số hiệu & Ngày</th>
+                <th class="py-3.5 px-4">Cơ quan & Lĩnh vực</th>
+                <th class="py-3.5 px-4">Trạng thái hiệu lực</th>
+                <th class="py-3.5 px-4">Nội dung & Điểm nhấn áp dụng</th>
+              </tr>
+            </thead>
+            <tbody id="library-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer Disclaimer & Version -->
+  <footer id="app-footer" class="mt-8 border-t border-slate-200 bg-white/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 text-center space-y-1">
+      <p class="text-xs font-semibold text-slate-700">Công cụ hỗ trợ ôn tập nghiệp vụ — khi tham mưu ban hành văn bản chính thức phải đối chiếu văn bản gốc.</p>
+      <p class="text-[11px] text-slate-500">Phiên bản v3.1 (12/2026) • Dữ liệu học tập lưu cục bộ trên trình duyệt • Chỉ chứa văn bản quy định công khai, không nhập thông tin vụ việc mật.</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg border border-slate-700">
+    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+    <span id="toast-message"></span>
+  </div>
+
+  <!-- Timed Quick Exam Modal (5 questions / 5 minutes) -->
+  <div id="quiz-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto space-y-4">
+      <div class="flex items-center justify-between gap-3 pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center"><i data-lucide="timer" class="w-4 h-4"></i></span>
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Thi thử nhanh nghiệp vụ KTGS</h3>
+            <p id="quiz-meta-label" class="text-xs text-slate-500">5 câu ngẫu nhiên • 05:00</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="quiz-timer-badge" class="text-sm font-mono font-bold px-2.5 py-1 rounded-lg bg-slate-900 text-amber-400">05:00</span>
+          <button id="btn-close-quiz" type="button" class="text-slate-400 hover:text-slate-700 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+      </div>
+      <div id="quiz-body" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Custom Case Editor Modal -->
+  <div id="case-editor-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-xl border border-slate-200 max-h-[92vh] overflow-y-auto space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 id="case-editor-title" class="text-base font-bold text-slate-900">Thêm tình huống thực chiến riêng</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Chỉ nhập thông tin giả định/ẩn danh để rèn kỹ năng định khung điều khoản.</p>
+        </div>
+        <button id="btn-close-case-editor" type="button" class="text-slate-400 hover:text-slate-700 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-900">
+        <strong>Lưu ý bảo mật:</strong> Tuyệt đối không nhập thông tin vụ việc mật, dữ liệu cá nhân hoặc tài liệu chưa được phép công khai. Dữ liệu chỉ lưu cục bộ trên trình duyệt của đồng chí.
+      </div>
+      <form id="case-editor-form" class="space-y-3">
+        <input type="hidden" id="ce-id" value="" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="ce-pillar" class="block text-xs font-semibold text-slate-700 mb-1">Trụ cột nghiệp vụ</label>
+            <select id="ce-pillar" class="w-full text-sm px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-red-700/20 focus:border-red-700">
+              <option value="authority">Thẩm quyền & Tổ chức</option>
+              <option value="discipline">Kỷ luật & Vi phạm</option>
+              <option value="process">Quy trình 662-QĐ/TW</option>
+              <option value="org_ai">Tổ chức & Chuyển đổi số</option>
+            </select>
+          </div>
+          <div>
+            <label for="ce-tag" class="block text-xs font-semibold text-slate-700 mb-1">Nhãn văn bản <span class="text-rose-600">*</span></label>
+            <input id="ce-tag" type="text" required placeholder="VD: QĐ 212-QĐ/TW" class="w-full text-sm px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-red-700/20 focus:border-red-700" />
+          </div>
+        </div>
+        <div>
+          <label for="ce-title" class="block text-xs font-semibold text-slate-700 mb-1">Tiêu đề tình huống <span class="text-rose-600">*</span></label>
+          <input id="ce-title" type="text" required placeholder="VD: Xác định thời hiệu xử lý kỷ luật khi có khiếu nại" class="w-full text-sm px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-red-700/20 focus:border-red-700" />
+        </div>
+        <div>
+          <label for="ce-scenario" class="block text-xs font-semibold text-slate-700 mb-1">Bối cảnh vụ việc (ẩn danh) <span class="text-rose-600">*</span></label>
+          <textarea id="ce-scenario" rows="3" required placeholder="Mô tả tóm tắt sự việc và câu hỏi nghiệp vụ cần xử lý..." class="w-full text-sm p-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-red-700/20 focus:border-red-700"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for="ce-opt-0" class="block text-xs font-semibold text-slate-700 mb-1">Phương án A <span class="text-rose-600">*</span></label>
+            <input id="ce-opt-0" type="text" required class="w-full text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-200" />
+          </div>
+          <div>
+            <label for="ce-opt-1" class="block text-xs font-semibold text-slate-700 mb-1">Phương án B <span class="text-rose-600">*</span></label>
+            <input id="ce-opt-1" type="text" required class="w-full text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-200" />
+          </div>
+          <div>
+            <label for="ce-opt-2" class="block text-xs font-semibold text-slate-700 mb-1">Phương án C</label>
+            <input id="ce-opt-2" type="text" placeholder="Tùy chọn" class="w-full text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-200" />
+          </div>
+          <div>
+            <label for="ce-opt-3" class="block text-xs font-semibold text-slate-700 mb-1">Phương án D</label>
+            <input id="ce-opt-3" type="text" placeholder="Tùy chọn" class="w-full text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-200" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="ce-correct" class="block text-xs font-semibold text-slate-700 mb-1">Đáp án đúng</label>
+            <select id="ce-correct" class="w-full text-sm px-3 py-2 rounded-xl border border-slate-200 bg-white">
+              <option value="0">Phương án A</option>
+              <option value="1">Phương án B</option>
+              <option value="2">Phương án C</option>
+              <option value="3">Phương án D</option>
+            </select>
+          </div>
+          <div>
+            <label for="ce-citation" class="block text-xs font-semibold text-slate-700 mb-1">Căn cứ điều, khoản, điểm <span class="text-rose-600">*</span></label>
+            <input id="ce-citation" type="text" required placeholder="VD: Điều 4 QĐ 212-QĐ/TW" class="w-full text-sm px-3 py-2 rounded-xl border border-slate-200" />
+          </div>
+        </div>
+        <div>
+          <label for="ce-explanation" class="block text-xs font-semibold text-slate-700 mb-1">Phân tích chuyên gia <span class="text-rose-600">*</span></label>
+          <textarea id="ce-explanation" rows="2" required class="w-full text-sm p-3 rounded-xl border border-slate-200"></textarea>
+        </div>
+        <div>
+          <label for="ce-trap" class="block text-xs font-semibold text-slate-700 mb-1">Bẫy nghiệp vụ cần tránh</label>
+          <input id="ce-trap" type="text" placeholder="Tùy chọn: điểm dễ sai khi xử lý..." class="w-full text-sm px-3 py-2 rounded-xl border border-slate-200 bg-amber-50/40" />
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+          <button id="btn-ce-delete" type="button" class="hidden px-3 py-2 rounded-xl border border-rose-200 bg-rose-50 text-rose-700 text-xs font-semibold hover:bg-rose-100 cursor-pointer">Xóa tình huống</button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button id="btn-cancel-case-editor" type="button" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">Hủy</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-red-800 hover:bg-red-900 text-white text-sm font-semibold cursor-pointer">Lưu tình huống</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Global Quick Search Modal (Ctrl+K) -->
+  <div id="quick-search-modal" class="fixed inset-0 z-50 hidden items-start justify-center bg-slate-900/60 backdrop-blur-xs p-4 pt-16 sm:pt-24">
+    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-slate-200">
+        <i data-lucide="search" class="w-5 h-5 text-red-800 shrink-0"></i>
+        <input id="quick-search-input" type="text" placeholder="Tìm nhanh điều khoản, quy định, thẻ 3D, tình huống (VD: 212, 150 triệu, 662)..." class="w-full text-sm sm:text-base text-slate-900 focus:outline-none" />
+        <button id="btn-close-quick-search" type="button" class="text-xs font-semibold text-slate-500 hover:text-slate-900 bg-slate-100 px-2 py-1 rounded-lg cursor-pointer">ESC</button>
+      </div>
+      <div id="quick-search-results" class="max-h-[60vh] overflow-y-auto divide-y divide-slate-100 p-2"></div>
+    </div>
+  </div>
+
+  <!-- Flashcard Editor Modal -->
+  <div id="fc-editor-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-xl border border-slate-200 max-h-[92vh] overflow-y-auto space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 id="fc-editor-title" class="text-base font-bold text-slate-900">Thêm thẻ ghi nhớ 3D mới</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Thẻ tự tạo hoặc chỉnh sửa sẽ tự động lưu và đồng bộ qua nút Xuất/Nhập JSON.</p>
+        </div>
+        <button id="btn-close-fc-editor" type="button" class="text-slate-400 hover:text-slate-700 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-900">
+        <strong>Lưu ý bảo mật:</strong> Tuyệt đối không nhập thông tin vụ việc mật, dữ liệu cá nhân hoặc tài liệu chưa được phép công khai. Dữ liệu chỉ lưu cục bộ trên trình duyệt của đồng chí.
+      </div>
+      <form id="fc-editor-form" class="space-y-3.5">
+        <input type="hidden" id="fc-edit-id" value="" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="fc-edit-pillar" class="block text-xs font-semibold text-slate-700 mb-1">Trụ cột nghiệp vụ</label>
+            <select id="fc-edit-pillar" class="w-full text-sm px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-red-700/20 focus:border-red-700">
+              <option value="authority">Thẩm quyền & Tổ chức</option>
+              <option value="discipline">Kỷ luật & Vi phạm</option>
+              <option value="process">Quy trình 662-QĐ/TW</option>
+              <option value="org_ai">Tổ chức & Chuyển đổi số</option>
+            </select>
+          </div>
+          <div>
+            <label for="fc-edit-source" class="block text-xs font-semibold text-slate-700 mb-1">Căn cứ điều, khoản, điểm <span class="text-rose-600">*</span></label>
+            <input id="fc-edit-source" type="text" required placeholder="VD: Điều 5 QĐ 207-QĐ/TW" class="w-full text-sm px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-red-700/20 focus:border-red-700" />
+          </div>
+        </div>
+        <div>
+          <label for="fc-edit-q" class="block text-xs font-semibold text-slate-700 mb-1">Câu hỏi mặt trước <span class="text-rose-600">*</span></label>
+          <textarea id="fc-edit-q" rows="2" required placeholder="Nhập câu hỏi ngắn gọn, trọng tâm..." class="w-full text-sm p-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-red-700/20 focus:border-red-700"></textarea>
+        </div>
+        <div>
+          <label for="fc-edit-a" class="block text-xs font-semibold text-slate-700 mb-1">Đáp án chuẩn mặt sau <span class="text-rose-600">*</span></label>
+          <textarea id="fc-edit-a" rows="3" required placeholder="Nhập đáp án chính xác kèm mốc thời hạn, thẩm quyền..." class="w-full text-sm p-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-red-700/20 focus:border-red-700"></textarea>
+        </div>
+        <div>
+          <label for="fc-edit-tip" class="block text-xs font-semibold text-slate-700 mb-1">Mẹo ghi nhớ / Bẫy cần tránh</label>
+          <textarea id="fc-edit-tip" rows="2" placeholder="Tùy chọn: gợi ý cách nhớ nhanh hoặc điểm dễ nhầm lẫn..." class="w-full text-sm p-3 rounded-xl border border-slate-200 bg-amber-50/40 focus:outline-none focus:ring-2 focus:ring-red-700/20 focus:border-red-700"></textarea>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+          <div class="flex items-center gap-2">
+            <button id="btn-fc-restore-default" type="button" class="hidden px-3 py-2 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 text-xs font-semibold hover:bg-amber-100 cursor-pointer">Khôi phục bản gốc</button>
+            <button id="btn-fc-delete-card" type="button" class="hidden px-3 py-2 rounded-xl border border-rose-200 bg-rose-50 text-rose-700 text-xs font-semibold hover:bg-rose-100 cursor-pointer">Xóa thẻ</button>
+          </div>
+          <div class="flex items-center gap-2 ml-auto">
+            <button id="btn-cancel-fc-editor" type="button" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">Hủy</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-red-800 hover:bg-red-900 text-white text-sm font-semibold cursor-pointer">Lưu thẻ</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Import Progress Modal -->
+  <div id="import-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Khôi phục / Đồng bộ tiến độ học tập</h3>
+          <p class="text-xs text-slate-500 mt-1">Dán chuỗi JSON đã xuất từ thiết bị khác để đồng bộ trạng thái bài học, ghi chú, thẻ 3D và tình huống.</p>
+        </div>
+        <button id="btn-close-import" type="button" class="text-slate-400 hover:text-slate-700 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <textarea id="import-json-input" rows="5" placeholder='{"completedLessons": {...}, "flashcardStatus": {...}}' class="w-full text-xs font-mono p-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-red-700/30 focus:border-red-700"></textarea>
+      <div class="flex items-center justify-end gap-2">
+        <button id="btn-cancel-import" type="button" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">Hủy</button>
+        <button id="btn-confirm-import" type="button" class="px-4 py-2 rounded-xl bg-red-800 hover:bg-red-900 text-white text-sm font-semibold cursor-pointer">Khôi phục tiến độ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-700 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Đặt lại toàn bộ tiến độ học tập?</h3>
+          <p class="text-sm text-slate-600 mt-1">Thao tác này sẽ xóa trạng thái hoàn thành bài học, ghi chú cá nhân, mức độ thuộc thẻ 3D và kết quả giải tình huống trên trình duyệt này.</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button id="btn-cancel-reset" type="button" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">Hủy bỏ</button>
+        <button id="btn-confirm-reset" type="button" class="px-4 py-2 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-sm font-semibold cursor-pointer">Xác nhận đặt lại</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. VERIFIED DATA STORE (2025-2026 PARTY REGULATIONS)
+    // =========================================================
+    const PILLARS = [
+      { id: 'authority', label: 'Thẩm quyền & Tổ chức', short: 'Thẩm quyền' },
+      { id: 'discipline', label: 'Kỷ luật & Vi phạm', short: 'Kỷ luật' },
+      { id: 'process', label: 'Quy trình 662-QĐ/TW', short: 'Quy trình 662' },
+      { id: 'org_ai', label: 'Tổ chức & Chuyển đổi số', short: 'Tổ chức & AI' }
+    ];
+
+    const ROADMAP_WEEKS = [
+      {
+        week: 1,
+        title: 'Tuần 1: Tư duy mới & Khung thẩm quyền – Tổ chức bộ máy',
+        subtitle: 'Nắm vững NQ 05-NQ/TW, QĐ 225-QĐ/TW và QĐ 208-QĐ/TW',
+        badge: 'Nền tảng',
+        lessons: [
+          { id: 'w1_1', pillar: 'authority', title: 'Định hướng đổi mới KTGS theo Nghị quyết 05-NQ/TW (07/4/2026)', summary: 'Tổng kết gần 20 năm NQ 14-NQ/TW khóa X; nâng cao hiệu lực kiểm tra, giám sát ngay từ khi ban hành nghị quyết.', linkTab: 'library', linkId: 'nq05' },
+          { id: 'w1_2', pillar: 'authority', title: 'Quy định 225-QĐ/TW (14/10/2026): Cơ cấu UBKT & Điều khoản chuyển tiếp', summary: 'UBKT lập từ đảng ủy trực thuộc cơ sở trở lên; UBKT xã/phường/đặc khu 3–7 ủy viên chuyên trách; mốc chuyển tiếp với 21-QĐ/TW.', linkTab: 'cases', linkId: 'c1' },
+          { id: 'w1_3', pillar: 'authority', title: 'Quy định 208-QĐ/TW (26/7/2026): Thi hành Điều lệ Đảng mô hình mới', summary: 'Thẩm quyền lập chi bộ phòng, ban chuyên môn, thôn/tổ dân phố của đảng ủy xã, phường, đặc khu; xử lý nơi chưa đủ 3 đảng viên chính thức.', linkTab: 'diff', linkId: 'd5' }
+        ]
+      },
+      {
+        week: 2,
+        title: 'Tuần 2: Nhận diện vi phạm mới & Định khung kỷ luật',
+        subtitle: 'Thành thạo QĐ 207-QĐ/TW + HD 02 và QĐ 212-QĐ/TW + HD 03',
+        badge: 'Trọng tâm',
+        lessons: [
+          { id: 'w2_1', pillar: 'discipline', title: 'QĐ 207-QĐ/TW & HD 02-HD/UBKTTW: Vi phạm trên không gian mạng & AI', summary: 'Hành vi dùng mạng xã hội, nền tảng số, AI tạo nội dung/hình ảnh/âm thanh giả, làm giả văn bản; né tránh đùn đẩy trách nhiệm.', linkTab: 'cases', linkId: 'c3' },
+          { id: 'w2_2', pillar: 'discipline', title: 'Phân biệt "Người thân" vs "Người thân thích" & Kê khai tài sản', summary: 'Ranh giới đối tượng trong xung đột lợi ích và hành vi thông đồng hợp thức hóa hồ sơ kê khai tài sản, thu nhập.', linkTab: 'flashcards', linkId: 'fc4' },
+          { id: 'w2_3', pillar: 'discipline', title: 'QĐ 212-QĐ/TW (17/8/2026): Điểm mới thay thế QĐ 69 & QĐ 264-QĐ/TW', summary: 'Kỷ luật tổ chức đảng đã sáp nhập/kết thúc hoạt động, xin lỗi phục hồi quyền lợi oan sai, thời hiệu Điều 4, liên thông 5/30 ngày và tình tiết xóa dữ liệu số.', linkTab: 'cases', linkId: 'c9' },
+          { id: 'w2_4', pillar: 'discipline', title: 'HD 03-HD/UBKTTW (23/9/2026): Tình tiết tăng nặng & Bảo vệ cán bộ đổi mới', summary: 'Cách tính vi phạm nhiều lần (gồm cả hành chính, đoàn thể, pháp luật), vi phạm có tổ chức và ranh giới bảo vệ cán bộ dám nghĩ dám làm.', linkTab: 'cases', linkId: 'c4' }
+        ]
+      },
+      {
+        week: 3,
+        title: 'Tuần 3: Thực chiến quy trình theo Quyết định 662-QĐ/TW',
+        subtitle: 'Chuẩn hóa thao tác từ cấp tỉnh đến trực thuộc cơ sở (thay 89-QĐ/TW)',
+        badge: 'Thực hành',
+        lessons: [
+          { id: 'w3_1', pillar: 'process', title: 'Điểm mới phạm vi & cấu trúc Quyết định 662-QĐ/TW (16/11/2026)', summary: 'Thay thế QĐ 89-QĐ/TW (01/12/2022), mở rộng đồng bộ đến cấp trực thuộc cơ sở trên toàn bộ các quy trình nghiệp vụ.', linkTab: 'diff', linkId: 'd2' },
+          { id: 'w3_2', pillar: 'process', title: 'Cách tính thời hạn & thời gian kiểm tra, giám sát theo ngày làm việc', summary: 'Mốc khởi tính từ ngày công bố quyết định hoặc nhận báo cáo đến ngày kết thúc; quy ước 1 năm tính đủ 12 tháng.', linkTab: 'flashcards', linkId: 'fc8' },
+          { id: 'w3_3', pillar: 'process', title: 'Quy trình giải quyết khiếu nại kỷ luật đảng & thẩm tra xác minh', summary: 'Trình tự tiếp nhận đơn, thành lập đoàn kiểm tra, thẩm tra xác minh, dự thảo báo cáo và hội nghị xem xét giải quyết khiếu nại.', linkTab: 'cases', linkId: 'c5' }
+        ]
+      },
+      {
+        week: 4,
+        title: 'Tuần 4: Công tác cán bộ, Kiểm soát TSTN & Chuyển đổi số',
+        subtitle: 'Cập nhật QĐ 377-QĐ/TW, NĐ 164/2026/NĐ-CP, QĐ 230-QĐ/TW & HD 31',
+        badge: 'Nâng cao',
+        lessons: [
+          { id: 'w4_1', pillar: 'org_ai', title: 'Quy định 377-QĐ/TW (08/10/2025): Phân cấp quản lý & Công tác cán bộ', summary: 'Hợp nhất và thay thế 6 văn bản cũ (80, 50, 41, 148-QĐ/TW; 20-TB/TW; 165-KL/TW); làm rõ cơ chế từ chức, miễn nhiệm, tạm đình chỉ.', linkTab: 'cases', linkId: 'c7' },
+          { id: 'w4_2', pillar: 'org_ai', title: 'Kiểm soát tài sản, thu nhập: NĐ 164/2026/NĐ-CP & QĐ 56-QĐ/TW', summary: 'Ngưỡng kê khai mới từ 150 triệu đồng (gồm cả Tài sản số), tiêu chí xác minh 5 năm, hạn kết luận 10–20 ngày, lưu hồ sơ 15 ngày.', linkTab: 'cases', linkId: 'c8' },
+          { id: 'w4_3', pillar: 'org_ai', title: 'Kiểm điểm KPI 2026 (QĐ 366) & Đảng viên nơi cư trú (QĐ 221-QĐ/TW)', summary: 'Thang 100 điểm (30 chung + 70 nhiệm vụ KPI, không cộng dồn cơ học) và 4 nhóm đối tượng quản lý đảng viên nơi cư trú.', linkTab: 'cases', linkId: 'c6' },
+          { id: 'w4_4', pillar: 'org_ai', title: 'PCTN, lãng phí (NQ 04, QĐ 230) & Quản trị AI (HD 31-HD/VPTW)', summary: 'Chức năng BCĐ PCTN cấp tỉnh theo QĐ 230-QĐ/TW (thay 199-QĐ/TW) và khung quản trị AI trong cơ quan Đảng theo HD 31-HD/VPTW.', linkTab: 'diff', linkId: 'd6' },
+          { id: 'w4_5', pillar: 'authority', title: 'Rà soát toàn bộ Danh mục văn bản còn hiệu lực tính đến 12/2026', summary: 'Đối chiếu chéo trạng thái hiệu lực và văn bản bị thay thế để làm nguồn dẫn chiếu chuẩn xác trong mọi báo cáo, kết luận.', linkTab: 'library', linkId: 'qd225' }
+        ]
+      }
+    ];
+
+    const DIFF_ITEMS = [
+      {
+        id: 'd1',
+        category: 'Kiểm tra - Giám sát',
+        title: 'Quy định 225-QĐ/TW (14/10/2026) thay thế Quy định 21-QĐ/TW (11/4/2026)',
+        oldTitle: 'Trước 14/10/2026 (QĐ 21-QĐ/TW)',
+        oldPoints: [
+          'Áp dụng từ ngày 11/4/2026 (thay thế QĐ 296-QĐ/TW năm 2025).',
+          'UBKT được lập từ đảng ủy cơ sở trở lên theo Điều 7 Quy định 21-QĐ/TW.'
+        ],
+        newTitle: 'Từ 14/10/2026 (QĐ 225-QĐ/TW)',
+        newPoints: [
+          'Điều chỉnh tổ chức bộ máy: UBKT được lập từ đảng ủy trực thuộc cơ sở trở lên; UBKT đảng ủy xã, phường, đặc khu có 3–7 ủy viên chuyên trách (Phó Bí thư hoặc UV BTV làm Chủ nhiệm; 1–2 Phó Chủ nhiệm, trong đó 1 Phó Chủ nhiệm thường trực là cấp ủy viên).',
+          'Điều khoản chuyển tiếp chặt chẽ: Chỉ các cuộc KTGS đã thông qua dự thảo báo cáo thẩm tra, xác minh trước khi 225-QĐ/TW có hiệu lực mới tiếp tục theo 21-QĐ/TW.'
+        ],
+        trap: 'Bẫy nghiệp vụ: Nếu Đoàn kiểm tra mới công bố quyết định trước 14/10/2026 nhưng chưa thông qua dự thảo báo cáo thẩm tra, xác minh thì KHÔNG được áp dụng chuyển tiếp theo 21-QĐ/TW mà phải thực hiện theo 225-QĐ/TW.'
+      },
+      {
+        id: 'd2',
+        category: 'Kiểm tra - Giám sát',
+        title: 'Quyết định 662-QĐ/TW (16/11/2026) thay thế Quyết định 89-QĐ/TW (01/12/2022)',
+        oldTitle: 'Quyết định 89-QĐ/TW (2022)',
+        oldPoints: [
+          'Ban hành quy trình kiểm tra, giám sát, thi hành kỷ luật, giải quyết tố cáo, khiếu nại kỷ luật của cấp ủy cấp tỉnh và tương đương đến cơ sở.'
+        ],
+        newTitle: 'Quyết định 662-QĐ/TW (16/11/2026)',
+        newPoints: [
+          'Có hiệu lực kể từ ngày 16/11/2026, thay thế hoàn toàn Quyết định 89-QĐ/TW.',
+          'Mở rộng phạm vi áp dụng đồng bộ từ cấp ủy cấp tỉnh và tương đương đến cấp trực thuộc cơ sở, tương thích mô hình tổ chức mới theo QĐ 225-QĐ/TW.'
+        ],
+        trap: 'Bẫy nghiệp vụ: Khi tham mưu ban hành kế hoạch, quyết định lập đoàn hoặc quy trình giải quyết khiếu nại kỷ luật từ sau 16/11/2026, bắt buộc dẫn chiếu Quyết định 662-QĐ/TW, không dùng mẫu trích dẫn 89-QĐ/TW cũ.'
+      },
+      {
+        id: 'd3',
+        category: 'Kỷ luật Đảng',
+        title: 'Quy định 207-QĐ/TW (26/7/2026) & Hướng dẫn 02-HD/UBKTTW (28/7/2026)',
+        oldTitle: 'Điểm cần lưu ý trước đây',
+        oldPoints: [
+          'Các hành vi vi phạm trên nền tảng số, AI và khái niệm "né tránh, đùn đẩy trách nhiệm", "thiếu minh bạch phân bổ nguồn lực" chưa được giải thích từ ngữ cụ thể ở cấp hướng dẫn mới nhất.'
+        ],
+        newTitle: 'Điểm mới nổi bật (07/2026)',
+        newPoints: [
+          'Cấm sử dụng hạ tầng internet, mạng xã hội, nền tảng số, trí tuệ nhân tạo để tạo thông tin sai sự thật, hình ảnh/âm thanh giả, làm giả văn bản, thư điện tử, tin nhắn, dữ liệu.',
+          'Định nghĩa rõ: Thờ ơ vô cảm; Né tránh đùn đẩy trách nhiệm; Thiếu minh bạch phân bổ nguồn lực; phân biệt rành mạch "Người thân" và "Người thân thích".',
+          'Siết chặt hành vi thông đồng hợp thức hóa hồ sơ, dữ liệu kê khai tài sản, thu nhập.'
+        ],
+        trap: 'Bẫy nghiệp vụ: "Người thân" chỉ gồm vợ/chồng, cha/mẹ đẻ-nuôi, con đẻ-nuôi; còn "Người thân thích" mở rộng cả bên vợ/chồng, con dâu/rể, anh chị em ruột hai bên, ông bà, cụ và bác/chú/cậu/cô/dì/cháu ruột.'
+      },
+      {
+        id: 'd4',
+        category: 'Kỷ luật Đảng',
+        title: 'Quy định 212-QĐ/TW (17/8/2026) thay thế QĐ 69-QĐ/TW (2022) & QĐ 264-QĐ/TW (2025) + HD 03-HD/UBKTTW',
+        oldTitle: 'Trước 17/8/2026 (QĐ 69-QĐ/TW & QĐ 264-QĐ/TW)',
+        oldPoints: [
+          'Quy định về xin lỗi, phục hồi quyền lợi khi kỷ luật oan, sai nằm tách riêng tại Quy định 117-QĐ/TW (2023).',
+          'Chưa quy định rõ tình tiết tăng nặng về chỉ đạo xóa dữ liệu, lợi dụng khoa học công nghệ/chuyển đổi số để che giấu chứng cứ và chưa bổ sung trường hợp tạm giam tại nguyên tắc xử lý đảng viên vi phạm pháp luật.'
+        ],
+        newTitle: 'Điểm mới đột phá tại QĐ 212-QĐ/TW & HD 03-HD/UBKTTW',
+        newPoints: [
+          'Phạm vi mở rộng (Điều 1 & K7 Điều 2): Áp dụng cả với tổ chức đảng đã giải thể, kết thúc hoạt động, chuyển giao, chia tách, sáp nhập, hợp nhất (công bố kỷ luật tại tổ chức tiếp nhận hoặc cấp trên trực tiếp) và đảng viên mất tích, đã qua đời có vi phạm đặc biệt.',
+          'Nguyên tắc mới (Điều 2): Thể chế hóa trực tiếp trách nhiệm hủy/sửa quyết định, xin lỗi và phục hồi quyền lợi khi kỷ luật oan, sai (K6); bổ sung trường hợp bị tạm giam (K9); liên thông kỷ luật hành chính trong 5 ngày (chuyển đề nghị) / 30 ngày (xử lý).',
+          'Thời hiệu (Điều 4) & Tình tiết tăng nặng (Điều 6, HD 03): Cảnh cáo/cách chức thời hiệu 10 năm; không áp dụng thời hiệu với giải tán, khai trừ, chính trị nội bộ, an ninh quốc gia, dùng văn bằng/chứng chỉ không hợp pháp; tăng nặng với hành vi xóa dữ liệu số, lợi dụng công nghệ/chủ trương đổi mới và vi phạm nhiều lần (tính cả hành chính, đoàn thể, pháp luật).'
+        ],
+        trap: 'Bẫy nghiệp vụ: Từ 17/8/2026 tuyệt đối không viện dẫn QĐ 69-QĐ/TW hay QĐ 264-QĐ/TW nữa; khi tính tình tiết tăng nặng phải rà soát cả hành vi xóa dữ liệu số và tiền sử kỷ luật hành chính, đoàn thể, pháp luật.'
+      },
+      {
+        id: 'd5',
+        category: 'Ngành Tổ chức',
+        title: 'Quy định 208-QĐ/TW (26/7/2026), Quy định 221-QĐ/TW (05/10/2026) & Đánh giá xếp loại 2026',
+        oldTitle: 'Thực tiễn quản lý cũ',
+        oldPoints: [
+          'Đánh giá cuối năm thường thiên về định tính, ít gắn kết với sản phẩm đo lường định kỳ; phân loại đối tượng sinh hoạt nơi cư trú cần đồng bộ mô hình mới.'
+        ],
+        newTitle: 'Chuẩn mới Ngành Tổ chức 2026',
+        newPoints: [
+          'QĐ 208-QĐ/TW: Đảng ủy xã, phường, đặc khu quyết định thành lập chi bộ phòng/ban chuyên môn, đơn vị cấp xã, chi bộ thôn/tổ dân phố; chưa đủ 3 đảng viên chính thức thì cấp ủy cấp trên trực tiếp giới thiệu sinh hoạt ở tổ chức đảng thích hợp.',
+          'QĐ 221-QĐ/TW: Chia rõ 4 nhóm trách nhiệm đảng viên đang công tác đối với nơi cư trú/tạm trú (kể cả nhóm miễn sinh hoạt nhưng vẫn lấy nhận xét và nhóm miễn hoàn toàn).',
+          'Đánh giá xếp loại 2026 (QĐ 366-QĐ/TW, HD 43 & HD 02-HD/BTCTW): Thang 100 điểm (30 điểm tiêu chí chung + 70 điểm kết quả nhiệm vụ kế thừa KPI hằng quý, không cộng dồn cơ học); bổ sung tiêu chí công tác tư tưởng, kỷ luật phát ngôn, nêu gương.'
+        ],
+        trap: 'Bẫy nghiệp vụ: Không được cộng dồn cơ học kết quả xếp loại các quý để quyết định mức xếp loại cuối năm; không kiểm điểm với đảng viên mới kết nạp chưa đủ 6 tháng, bị đình chỉ hoặc miễn công tác và sinh hoạt đảng.'
+      },
+      {
+        id: 'd6',
+        category: 'Chuyển đổi số & AI',
+        title: 'Quyết định 836-QĐ/VPTW (28/11/2026) & Hướng dẫn 31-HD/VPTW (15/12/2026)',
+        oldTitle: 'Giai đoạn tự phát',
+        oldPoints: [
+          'Việc ứng dụng AI và nền tảng số trong cơ quan Đảng chủ yếu ở mức thử nghiệm cá nhân, chưa có khung quản trị thống nhất từ Văn phòng Trung ương Đảng.'
+        ],
+        newTitle: 'Khung chính thức cuối năm 2026',
+        newPoints: [
+          'QĐ 836-QĐ/VPTW (28/11/2026): Công bố Danh mục nền tảng số và dịch vụ dùng chung của các cơ quan đảng phiên bản 1.0.',
+          'HD 31-HD/VPTW (15/12/2026): Hướng dẫn chính thức về triển khai, quản trị và sử dụng trí tuệ nhân tạo trong các cơ quan đảng.'
+        ],
+        trap: 'Bẫy nghiệp vụ: Ứng dụng AI hỗ trợ tra cứu, tổng hợp trong công tác kiểm tra phải tuân thủ đồng thời HD 31-HD/VPTW và điều cấm về không gian mạng/dữ liệu tại QĐ 207-QĐ/TW & HD 02-HD/UBKTTW.'
+      },
+      {
+        id: 'd7',
+        category: 'Công tác cán bộ',
+        title: 'Quy định 377-QĐ/TW (08/10/2025) hợp nhất & thay thế 6 văn bản công tác cán bộ',
+        oldTitle: 'Hệ thống văn bản phân tán trước 08/10/2025',
+        oldPoints: [
+          'Phải tra cứu rời rạc 6 văn bản riêng biệt: QĐ 80-QĐ/TW (2022), QĐ 50-QĐ/TW (2021), QĐ 41-QĐ/TW (2021), QĐ 148-QĐ/TW (2024), TB 20-TB/TW (2022) và KL 165-KL/TW (2025).'
+        ],
+        newTitle: 'Quy định 377-QĐ/TW (từ 08/10/2025, kèm 6 phụ lục)',
+        newPoints: [
+          'Hợp nhất đồng bộ toàn bộ: phân cấp quản lý cán bộ, quy hoạch, bổ nhiệm, giới thiệu ứng cử, tạm đình chỉ công tác, cho thôi giữ chức vụ, từ chức, miễn nhiệm theo cơ chế "có vào, có ra, có lên, có xuống".',
+          'Định nghĩa rành mạch: Từ chức là cán bộ tự nguyện xin thôi giữ chức vụ khi chưa hết nhiệm kỳ/thời hạn bổ nhiệm và được cấp có thẩm quyền chấp thuận; Miễn nhiệm là quyết định chấm dứt chức vụ nhưng chưa đến mức cách chức.',
+          'Gắn chặt với Kết luận 198-KL/TW (08/10/2025) về chủ trương đánh giá đối với cán bộ lãnh đạo, quản lý.'
+        ],
+        trap: 'Bẫy nghiệp vụ: Không tiếp tục viện dẫn QĐ 80-QĐ/TW (phân cấp), QĐ 41-QĐ/TW (miễn nhiệm, từ chức) hay QĐ 148-QĐ/TW (tạm đình chỉ) vì cả 6 văn bản này đã hết hiệu lực và được thay thế bởi Quy định 377-QĐ/TW.'
+      },
+      {
+        id: 'd8',
+        category: 'Kiểm soát TSTN & PCTN',
+        title: 'Kiểm soát tài sản, thu nhập (NĐ 164/2026/NĐ-CP & QĐ 56-QĐ/TW) và BCĐ PCTN cấp tỉnh (QĐ 230-QĐ/TW)',
+        oldTitle: 'Trước 01/7/2026 (NĐ 130/2020/NĐ-CP & QĐ 199-QĐ/TW)',
+        oldPoints: [
+          'Ngưỡng giá trị tiền, vàng, cổ phiếu, tài sản khác phải kê khai trước đây là từ 50 triệu đồng; chưa quy định cụ thể nhóm "Tài sản số".',
+          'Ban Chỉ đạo PCTN, lãng phí, tiêu cực cấp tỉnh hoạt động theo Quy định 199-QĐ/TW (20/11/2024).'
+        ],
+        newTitle: 'Hiệu lực mới 2026 (NĐ 164/2026 & QĐ 230-QĐ/TW)',
+        newPoints: [
+          'NĐ 164/2026/NĐ-CP (hiệu lực 01/7/2026, thi hành Luật sửa đổi Luật PCTN số 132/2025/QH15): Nâng ngưỡng kê khai tiền, kim khí quý/đá quý, cổ phiếu/vốn góp, TÀI SẢN SỐ, tài sản khác và khoản nợ lên từ 150 triệu đồng trở lên.',
+          'Tiêu chí chọn xác minh hằng năm: chưa được xác minh trong 05 năm liền trước đó; hạn ban hành Kết luận xác minh là 10 ngày (phức tạp không quá 20 ngày); nộp lưu hồ sơ chậm nhất 15 ngày. QĐ 56-QĐ/TW (08/02/2022) vẫn đang được áp dụng phối hợp giữa các cơ quan kiểm soát TSTN.',
+          'QĐ 230-QĐ/TW (25/11/2026) thay thế QĐ 199-QĐ/TW về chức năng, nhiệm vụ của Ban Chỉ đạo PCTN, lãng phí, tiêu cực tỉnh, thành phố (triển khai NQ 04-NQ/TW ngày 01/4/2026 và QĐ 205-QĐ/TW).'
+        ],
+        trap: 'Bẫy nghiệp vụ: Khi xác minh bản kê khai cuối năm 2026, bắt buộc đối chiếu theo ngưỡng mới 150 triệu đồng và kiểm tra mục "Tài sản số" (tiền mã hóa, tài sản số khác có giá trị từ 150 triệu đồng trở lên) thay vì ngưỡng 50 triệu cũ.'
+      }
+    ];
+
+    const FLASHCARDS = [
+      { id: 'fc1', pillar: 'authority', source: 'Nghị quyết 05-NQ/TW (07/4/2026)', q: 'Nghị quyết 05-NQ/TW của Hội nghị Trung ương 2 khóa XIV được ban hành ngày nào và tổng kết nghị quyết nào của khóa X?', a: 'Ban hành ngày 07/4/2026 về đổi mới, nâng cao hiệu lực công tác kiểm tra, giám sát và kỷ luật đảng; tổng kết gần 20 năm thực hiện Nghị quyết số 14-NQ/TW (ngày 30/7/2007) của Hội nghị Trung ương 5 khóa X.', tip: 'Ghi nhớ: 05-NQ/TW (07/4/2026) là văn kiện định hướng chiến lược cao nhất của ngành Kiểm tra trong nhiệm kỳ khóa XIV.' },
+      { id: 'fc2', pillar: 'authority', source: 'Quy định 225-QĐ/TW (14/10/2026)', q: 'Điều khoản chuyển tiếp giữa Quy định 225-QĐ/TW và Quy định 21-QĐ/TW lấy mốc nào làm ranh giới?', a: 'Các trường hợp kiểm tra, giám sát đã thông qua dự thảo báo cáo thẩm tra, xác minh trước thời điểm Quy định 225-QĐ/TW có hiệu lực thì tiếp tục áp dụng theo Quy định 21-QĐ/TW.', tip: 'Lưu ý: Mốc là "đã thông qua dự thảo báo cáo thẩm tra, xác minh", không phải ngày ký quyết định lập đoàn.' },
+      { id: 'fc3', pillar: 'authority', source: 'Điều 7, Quy định 225-QĐ/TW', q: 'Cơ cấu số lượng và chức danh lãnh đạo của UBKT đảng ủy xã, phường, đặc khu theo Quy định 225-QĐ/TW là bao nhiêu?', a: 'Từ 3 đến 7 ủy viên chuyên trách (do cấp ủy quyết định); Phó Bí thư hoặc Ủy viên Ban Thường vụ đảng ủy làm Chủ nhiệm; từ 1 đến 2 Phó Chủ nhiệm (trong đó 1 Phó Chủ nhiệm thường trực là cấp ủy viên).', tip: 'Đảng ủy bộ phận và chi bộ không lập UBKT mà phân công 1 cấp ủy viên phụ trách.' },
+      { id: 'fc4', pillar: 'discipline', source: 'Hướng dẫn 02-HD/UBKTTW (28/7/2026)', q: 'Theo Hướng dẫn 02-HD/UBKTTW, "Người thân" và "Người thân thích" khác nhau như thế nào?', a: '"Người thân" gồm: vợ/chồng, cha/mẹ đẻ, cha/mẹ nuôi, con đẻ, con nuôi. "Người thân thích" mở rộng thêm người trực tiếp nuôi dưỡng (hai bên), cha/mẹ bên vợ/chồng, con dâu/rể, anh chị em ruột (hai bên), ông bà nội ngoại, cụ nội ngoại, bác/chú/cậu/cô/dì/cháu ruột.', tip: 'Rất quan trọng khi xác minh xung đột lợi ích và thẩm tra dấu hiệu vi phạm trong phân bổ nguồn lực.' },
+      { id: 'fc5', pillar: 'discipline', source: 'Quy định 207-QĐ/TW & HD 02-HD/UBKTTW', q: 'Hướng dẫn 02-HD/UBKTTW quy định thế nào về hành vi lạm dụng AI và nền tảng số của đảng viên?', a: 'Đảng viên không được sử dụng hạ tầng internet, mạng xã hội, nền tảng số, trí tuệ nhân tạo để tạo thông tin, nội dung sai sự thật, không có căn cứ, chưa kiểm chứng; tạo hình ảnh, âm thanh giả hoặc làm giả văn bản, quyết định, thư điện tử, tin nhắn, dữ liệu.', tip: 'Cũng cấm tương tác ủng hộ (đăng tải, bình luận, chia sẻ) nội dung trái chủ trương của Đảng, pháp luật Nhà nước.' },
+      { id: 'fc6', pillar: 'discipline', source: 'Hướng dẫn 03-HD/UBKTTW (23/9/2026)', q: 'Tình tiết tăng nặng "vi phạm nhiều lần hoặc bị kỷ luật nhiều lần" theo Hướng dẫn 03-HD/UBKTTW được xác định ra sao?', a: 'Là vi phạm hoặc bị kỷ luật từ lần thứ 2 trở lên, tính cả vi phạm hoặc bị kỷ luật trước đó về hành chính, đoàn thể và các hình thức xử lý của pháp luật.', tip: 'Không bỏ sót tiền sử xử lý hành chính/đoàn thể khi thẩm định hồ sơ kỷ luật.' },
+      { id: 'fc7', pillar: 'discipline', source: 'Hướng dẫn 03-HD/UBKTTW (23/9/2026)', q: 'Khái niệm "Vi phạm có tổ chức" trong kỷ luật Đảng được hiểu thế nào?', a: 'Là vi phạm có sự cấu kết, bàn bạc, thống nhất giữa những tổ chức đảng hoặc đảng viên cùng vi phạm.', tip: 'Phân biệt với nhiều người cùng mắc một lỗi nhưng độc lập, không có sự bàn bạc cấu kết.' },
+      { id: 'fc8', pillar: 'process', source: 'Quy định 225-QĐ/TW (14/10/2026)', q: 'Thời hạn và thời gian kiểm tra, giám sát được tính từ mốc nào và theo đơn vị nào?', a: 'Thời hạn tính từ ngày chủ thể công bố quyết định kiểm tra, giám sát hoặc ngày nhận được báo cáo của đối tượng đến ngày kết thúc cuộc kiểm tra, giám sát. Thời gian tính theo ngày làm việc (1 năm tính đủ 12 tháng).', tip: 'Tránh tính nhầm theo ngày dương lịch khi lập lịch trình đoàn kiểm tra.' },
+      { id: 'fc9', pillar: 'process', source: 'Quyết định 662-QĐ/TW (16/11/2026)', q: 'Quyết định 662-QĐ/TW có hiệu lực từ ngày nào, thay thế văn bản nào và áp dụng đến cấp nào?', a: 'Hiệu lực từ ngày 16/11/2026, thay thế Quyết định 89-QĐ/TW ngày 01/12/2022; quy định quy trình kiểm tra, giám sát, thi hành kỷ luật, giải quyết tố cáo, khiếu nại kỷ luật từ cấp ủy cấp tỉnh và tương đương đến cấp trực thuộc cơ sở.', tip: 'Chú ý cụm từ mới: "đến cấp trực thuộc cơ sở" (thay vì "đến cơ sở" như 89-QĐ/TW).' },
+      { id: 'fc10', pillar: 'org_ai', source: 'Quy định 221-QĐ/TW (05/10/2026)', q: 'Những trường hợp nào đảng viên đang công tác được miễn giới thiệu và không phải lấy nhận xét nơi cư trú?', a: 'Đảng viên trong QĐND/CAND làm nhiệm vụ đặc biệt phải giữ bí mật nhân thân hoặc ở đơn vị trực sẵn sàng chiến đấu; đảng viên công tác cơ quan ngoại giao/văn phòng đại diện/đơn vị kinh tế ở nước ngoài, lực lượng gìn giữ hòa bình LHQ, hoặc đi lao động/học tập ở nước ngoài từ 12 tháng trở lên.', tip: 'Còn đảng viên điều trị bệnh 12 tháng liên tục hoặc làm việc lưu động xa nơi cư trú thì vẫn phải giới thiệu và lấy nhận xét, chỉ được miễn sinh hoạt.' },
+      { id: 'fc11', pillar: 'org_ai', source: 'Hướng dẫn kiểm điểm, xếp loại 2026 (QĐ 366-QĐ/TW)', q: 'Cơ cấu thang điểm 100 trong kiểm điểm, đánh giá xếp loại năm 2026 và nguyên tắc dùng kết quả KPI hằng quý?', a: 'Thang 100 điểm gồm: Nhóm tiêu chí chung (30 điểm) và Kết quả thực hiện nhiệm vụ (70 điểm, kế thừa phương pháp đánh giá KPI hằng quý gắn với sản phẩm cụ thể). Tuyệt đối không cộng dồn cơ học kết quả xếp loại các quý để quyết định mức cuối năm.', tip: 'Không kiểm điểm đối với đảng viên mới kết nạp chưa đủ 6 tháng, bị đình chỉ hoặc được miễn công tác và sinh hoạt đảng.' },
+      { id: 'fc12', pillar: 'org_ai', source: 'Hướng dẫn 31-HD/VPTW (15/12/2026)', q: 'Hai văn bản chuyển đổi số trọng tâm của Văn phòng Trung ương Đảng ban hành cuối tháng 11 và tháng 12/2026 là gì?', a: 'Quyết định 836-QĐ/VPTW (28/11/2026) công bố Danh mục nền tảng số và dịch vụ dùng chung của các cơ quan đảng phiên bản 1.0; và Hướng dẫn 31-HD/VPTW (15/12/2026) về triển khai, quản trị và sử dụng trí tuệ nhân tạo trong các cơ quan đảng.', tip: 'Đây là căn cứ trực tiếp để xây dựng quy chế sử dụng AI an toàn tại cơ quan UBKT.' },
+      { id: 'fc13', pillar: 'org_ai', source: 'Quy định 377-QĐ/TW (08/10/2025)', q: 'Quy định 377-QĐ/TW của Bộ Chính trị về phân cấp quản lý cán bộ đã thay thế những văn bản nào?', a: 'Thay thế đồng thời 6 văn bản: Quy định 80-QĐ/TW (2022), Quy định 50-QĐ/TW (2021), Quy định 41-QĐ/TW (2021), Quy định 148-QĐ/TW (2024), Thông báo 20-TB/TW (2022) và Kết luận 165-KL/TW (2025).', tip: 'Kèm theo Quy định 377-QĐ/TW là 6 phụ lục quy định chi tiết chức danh, quy trình và hồ sơ nhân sự.' },
+      { id: 'fc14', pillar: 'org_ai', source: 'Nghị định 164/2026/NĐ-CP (hiệu lực 01/7/2026)', q: 'Từ ngày 01/7/2026, ngưỡng giá trị tài sản, thu nhập phải kê khai và loại tài sản mới được bổ sung là gì?', a: 'Ngưỡng kê khai đối với tiền, vàng/đá quý, cổ phiếu/vốn góp, tài sản khác và các khoản nợ tăng lên từ 150 triệu đồng trở lên; đồng thời bổ sung chính thức "Tài sản số" có giá trị từ 150 triệu đồng trở lên vào danh mục phải kê khai.', tip: 'Nghị định 164/2026/NĐ-CP ban hành ngày 15/5/2026, có hiệu lực từ 01/7/2026 thay thế Nghị định 130/2020/NĐ-CP.' },
+      { id: 'fc15', pillar: 'process', source: 'Nghị định 164/2026/NĐ-CP (Điều 28–30)', q: 'Thời hạn ban hành Kết luận xác minh tài sản, thu nhập và thời hạn nộp lưu hồ sơ xác minh theo Nghị định 164/2026/NĐ-CP?', a: 'Ban hành Kết luận xác minh trong 10 ngày kể từ ngày nhận Báo cáo kết quả xác minh (trường hợp phức tạp không quá 20 ngày). Chậm nhất 15 ngày kể từ ngày ban hành Kết luận, Tổ trưởng Tổ xác minh phải nộp, lưu hồ sơ cho cơ quan kiểm soát TSTN.', tip: 'Tiêu chí chọn người xác minh hằng năm: chưa được xác minh tài sản, thu nhập trong 05 năm liền trước đó.' },
+      { id: 'fc16', pillar: 'authority', source: 'NQ 04-NQ/TW & QĐ 230-QĐ/TW (2026)', q: 'Quy định mới nhất về Ban Chỉ đạo phòng, chống tham nhũng, lãng phí, tiêu cực cấp tỉnh, thành phố là văn bản nào?', a: 'Quy định số 230-QĐ/TW ngày 25/11/2026 của Ban Bí thư (thay thế Quy định 199-QĐ/TW ngày 20/11/2024), triển khai đồng bộ với Nghị quyết 04-NQ/TW (01/4/2026) và Quy định 205-QĐ/TW (26/6/2026).', tip: 'Thường trực Ban Chỉ đạo cấp tỉnh họp thường kỳ 3 tháng một lần và họp đột xuất khi cần.' },
+      { id: 'fc17', pillar: 'discipline', source: 'Quy định 212-QĐ/TW (Điều 1 & Điều 2)', q: 'Quy định 212-QĐ/TW (17/8/2026) thay thế văn bản nào và quy định nơi công bố quyết định kỷ luật khi tổ chức đảng đã sáp nhập, kết thúc hoạt động ra sao?', a: 'Thay thế Quy định 69-QĐ/TW (06/7/2022) và Quy định 264-QĐ/TW (14/02/2025). Khi tổ chức đảng bị kỷ luật hoặc nơi đảng viên sinh hoạt đã chuyển giao, chia tách, sáp nhập, hợp nhất hoặc kết thúc hoạt động thì công bố quyết định kỷ luật tại tổ chức đảng đã tiếp nhận hoặc tổ chức đảng cấp trên trực tiếp.', tip: 'Khoản 6 Điều 2 cũng lần đầu thể chế hóa trực tiếp trách nhiệm hủy/sửa quyết định, xin lỗi và phục hồi quyền lợi khi kỷ luật oan, sai.' },
+      { id: 'fc18', pillar: 'discipline', source: 'Quy định 212-QĐ/TW (Điều 2 & Điều 4)', q: 'Mốc liên thông kỷ luật Đảng – hành chính (5 ngày / 30 ngày) và các trường hợp KHÔNG áp dụng thời hiệu kỷ luật theo Quy định 212-QĐ/TW?', a: 'Chậm nhất 5 ngày kể từ ngày ký quyết định kỷ luật Đảng, cấp ủy quản lý phải chỉ đạo/đề nghị cơ quan có thẩm quyền xử lý hành chính/đoàn thể trong thời hạn 30 ngày từ ngày công bố. Không áp dụng thời hiệu với: vi phạm đến mức giải tán hoặc khai trừ; vi phạm chính trị nội bộ; vi phạm QP-AN-đối ngoại xâm hại lợi ích quốc gia; và sử dụng văn bằng, chứng chỉ, chứng nhận không hợp pháp.', tip: 'Thời hiệu cảnh cáo (tổ chức đảng) và cảnh cáo/cách chức (đảng viên) là 10 năm (120 tháng).' }
+    ];
+
+    const CASES = [
+      {
+        id: 'c1',
+        pillar: 'authority',
+        code: 'Tình huống 01',
+        title: 'Xác định văn bản áp dụng chuyển tiếp giữa QĐ 21-QĐ/TW và QĐ 225-QĐ/TW',
+        tag: 'Quy định 225-QĐ/TW',
+        scenario: 'Đoàn kiểm tra của UBKT Thành ủy công bố quyết định kiểm tra khi có dấu hiệu vi phạm đối với một Đảng ủy phường vào ngày 05/10/2026. Đến ngày 14/10/2026 (ngày ban hành Quy định 225-QĐ/TW), Đoàn mới đang thẩm tra, xác minh thực địa và dự kiến ngày 25/10/2026 mới thông qua dự thảo báo cáo kết quả thẩm tra, xác minh. Đoàn phải áp dụng văn bản nào?',
+        options: [
+          'Tiếp tục áp dụng Quy định 21-QĐ/TW cho đến khi kết thúc vì quyết định kiểm tra đã công bố trước ngày 14/10/2026.',
+          'Chuyển sang áp dụng Quy định 225-QĐ/TW vì đến thời điểm 225-QĐ/TW có hiệu lực, Đoàn chưa thông qua dự thảo báo cáo thẩm tra, xác minh.',
+          'Tạm dừng cuộc kiểm tra, hủy quyết định cũ và ban hành lại quyết định kiểm tra mới theo Quy định 225-QĐ/TW.',
+          'Tùy trưởng đoàn lựa chọn văn bản có lợi hơn cho đối tượng kiểm tra.'
+        ],
+        correct: 1,
+        citation: 'Điều khoản chuyển tiếp; Khoản 20, Khoản 21 Điều 3 Quy định số 225-QĐ/TW (14/10/2026)',
+        explanation: 'Theo điều khoản chuyển tiếp của Quy định 225-QĐ/TW, chỉ các trường hợp kiểm tra, giám sát ĐÃ thông qua dự thảo báo cáo thẩm tra, xác minh trước thời điểm Quy định 225-QĐ/TW có hiệu lực mới tiếp tục áp dụng theo Quy định 21-QĐ/TW. Do ngày 25/10/2026 Đoàn mới thông qua dự thảo báo cáo, Đoàn phải chuyển sang áp dụng Quy định 225-QĐ/TW; thời hạn kiểm tra tính từ ngày công bố quyết định 05/10/2026 (Khoản 20 Điều 3) và thời gian tính theo ngày làm việc (Khoản 21 Điều 3).',
+        trap: 'Sai lầm phổ biến nhất là lấy "ngày công bố quyết định" làm mốc chuyển tiếp thay vì mốc "đã thông qua dự thảo báo cáo thẩm tra, xác minh".'
+      },
+      {
+        id: 'c2',
+        pillar: 'authority',
+        code: 'Tình huống 02',
+        title: 'Kiện toàn tổ chức UBKT đảng ủy phường theo mô hình mới',
+        tag: 'Điều 7, QĐ 225-QĐ/TW',
+        scenario: 'Một Đảng ủy phường trên địa bàn dự kiến kiện toàn UBKT đảng ủy gồm 5 ủy viên (trong đó 2 ủy viên chuyên trách, 3 ủy viên kiêm nhiệm) và phân công một Đảng ủy viên không nằm trong Ban Thường vụ làm Chủ nhiệm UBKT. Khi thẩm định phương án này, Kiểm tra viên UBKT Thành ủy cần tham mưu xử lý thế nào?',
+        options: [
+          'Đồng ý phương án vì tổng số 5 ủy viên nằm trong khung từ 3 đến 7 người.',
+          'Yêu cầu điều chỉnh cả cơ cấu chuyên trách và chức danh Chủ nhiệm: phải là từ 3 đến 7 ủy viên chuyên trách, và Chủ nhiệm phải là Phó Bí thư hoặc Ủy viên Ban Thường vụ đảng ủy.',
+          'Chỉ cần điều chỉnh Chủ nhiệm là Ủy viên Ban Thường vụ, còn tỷ lệ kiêm nhiệm do Đảng ủy phường tự quyết định.',
+          'Đảng ủy phường không lập UBKT mà chỉ phân công 1 cấp ủy viên phụ trách.'
+        ],
+        correct: 1,
+        citation: 'Tiết 2.6.1 Điểm 2.6 Khoản 2 Điều 7 Quy định số 225-QĐ/TW (14/10/2026)',
+        explanation: 'Theo Tiết 2.6.1 Điểm 2.6 Khoản 2 Điều 7 Quy định 225-QĐ/TW, UBKT đảng ủy xã, phường, đặc khu có số lượng từ 3 đến 7 ủy viên CHUYÊN TRÁCH (do cấp ủy quyết định); Phó Bí thư hoặc Ủy viên Ban Thường vụ đảng ủy làm Chủ nhiệm; từ 1 đến 2 Phó Chủ nhiệm (trong đó 1 Phó Chủ nhiệm thường trực là cấp ủy viên).',
+        trap: 'Cần kiểm tra đồng thời 3 điều kiện bắt buộc: (1) số lượng 3–7 ủy viên chuyên trách, (2) chức danh Chủ nhiệm thuộc Thường trực/BTV, (3) có 1 Phó Chủ nhiệm thường trực là cấp ủy viên.'
+      },
+      {
+        id: 'c3',
+        pillar: 'discipline',
+        code: 'Tình huống 03',
+        title: 'Xử lý đảng viên dùng công cụ AI cắt ghép nội dung và né tránh trách nhiệm',
+        tag: 'QĐ 207 & HD 02-HD/UBKTTW',
+        scenario: 'Trong quá trình thẩm tra đơn tố cáo, phát hiện một đảng viên sử dụng công cụ AI chỉnh sửa file ghi âm cuộc họp nội bộ làm sai lệch bản chất phát ngôn của lãnh đạo đơn vị rồi phát tán trên nhóm mạng xã hội; đồng thời nhiều lần cố tình chuyển hồ sơ thuộc thẩm quyền giải quyết của mình sang bộ phận khác. Hành vi này thuộc phạm vi điều chỉnh nào?',
+        options: [
+          'Chỉ là vi phạm quy chế văn hóa công sở, nhắc nhở rút kinh nghiệm tại chi bộ.',
+          'Vi phạm trực tiếp Quy định 207-QĐ/TW và Hướng dẫn 02-HD/UBKTTW ở cả nhóm hành vi lạm dụng AI/nền tảng số tạo âm thanh giả sai lệch bản chất và hành vi né tránh, đùn đẩy trách nhiệm.',
+          'Chỉ xem xét xử lý khi có kết luận giám định của cơ quan công an, tổ chức đảng chưa được kiểm tra.',
+          'Chỉ xử lý hành vi phát tán trên mạng xã hội vì hành vi chuyển hồ sơ là tranh chấp phân công nội bộ.'
+        ],
+        correct: 1,
+        citation: 'Điều 5 Quy định số 207-QĐ/TW (26/7/2026); Mục Giải thích từ ngữ & hướng dẫn Điều 5 tại Hướng dẫn số 02-HD/UBKTTW (28/7/2026)',
+        explanation: 'Căn cứ Điều 5 Quy định 207-QĐ/TW và hướng dẫn thực hiện Điều 5 tại Hướng dẫn 02-HD/UBKTTW: nghiêm cấm đảng viên sử dụng hạ tầng internet, mạng xã hội, nền tảng số, trí tuệ nhân tạo để tạo thông tin sai sự thật, tạo hình ảnh, âm thanh giả hoặc chỉnh sửa nội dung làm sai lệch bản chất sự việc. Đồng thời, Mục Giải thích từ ngữ của Hướng dẫn 02-HD/UBKTTW định nghĩa rõ "né tránh, đùn đẩy trách nhiệm" là hành vi không thực hiện, thực hiện không đầy đủ hoặc cố tình chuyển công việc thuộc nhiệm vụ, thẩm quyền của mình cho người khác, tổ chức, bộ phận khác.',
+        trap: 'Không chờ thụ động kết quả điều tra hình sự mới xem xét dấu hiệu vi phạm về tư tưởng, đạo đức, kỷ luật phát ngôn và thực hiện chức trách đảng viên.'
+      },
+      {
+        id: 'c4',
+        pillar: 'discipline',
+        code: 'Tình huống 04',
+        title: 'Định khung tình tiết tăng nặng và ranh giới bảo vệ cán bộ đổi mới sáng tạo',
+        tag: 'QĐ 212 & HD 03-HD/UBKTTW',
+        scenario: 'Một cán bộ lãnh đạo phòng bị kiểm tra về hành vi cố tình kéo dài thời gian, không xem xét đề xuất sáng kiến chuyển đổi số thuộc thẩm quyền mà không có lý do chính đáng, làm giảm động lực của cấp dưới. Tra cứu hồ sơ cho thấy 1 năm trước người này từng bị kỷ luật hành chính (Khiển trách) do thiếu trách nhiệm trong công vụ nhưng chưa từng bị kỷ luật Đảng. Có áp dụng tình tiết tăng nặng "vi phạm nhiều lần" không?',
+        options: [
+          'Không áp dụng tình tiết tăng nặng vì trước đó mới bị kỷ luật hành chính, chưa bị kỷ luật Đảng.',
+          'Có áp dụng tình tiết tăng nặng "vi phạm nhiều lần hoặc bị kỷ luật nhiều lần", đồng thời xem xét trách nhiệm về hành vi né tránh, kéo dài xem xét đề xuất đổi mới sáng tạo.',
+          'Không xem xét hành vi chậm giải quyết sáng kiến vì đó là quyền đánh giá chủ quan của lãnh đạo.',
+          'Chỉ nhắc nhở vì chưa gây thiệt hại trực tiếp về tiền ngân sách.'
+        ],
+        correct: 1,
+        citation: 'Điều 6 & Điều 33 Quy định số 212-QĐ/TW (17/8/2026); Điểm 2.1 Mục I.2 & Điểm 6.1–6.3 Mục III.6 Hướng dẫn số 03-HD/UBKTTW (23/9/2026)',
+        explanation: 'Căn cứ Điểm 2.1 Mục I.2 Hướng dẫn 03-HD/UBKTTW (hướng dẫn Điều 6 Quy định 212-QĐ/TW): "Vi phạm nhiều lần hoặc bị kỷ luật nhiều lần" được tính từ lần thứ 2 trở lên, bao gồm CẢ vi phạm hoặc bị kỷ luật trước đó về hành chính, đoàn thể và các hình thức xử lý của pháp luật. Căn cứ Điểm 6.1–6.3 Mục III.6 (hướng dẫn Điều 33 Quy định 212-QĐ/TW): hành vi né tránh, đùn đẩy, kéo dài thời gian xem xét đề xuất đổi mới, sáng tạo thuộc thẩm quyền mà không có lý do chính đáng thuộc nhóm vi phạm trong công tác lãnh đạo, quản lý, điều hành.',
+        trap: 'Rất dễ bỏ sót kỷ luật hành chính/đoàn thể trước đó khi tính tình tiết tăng nặng.'
+      },
+      {
+        id: 'c5',
+        pillar: 'process',
+        code: 'Tình huống 05',
+        title: 'Áp dụng quy trình giải quyết khiếu nại kỷ luật đảng sau ngày 16/11/2026',
+        tag: 'Quyết định 662-QĐ/TW',
+        scenario: 'Ngày 02/12/2026, UBKT Thành ủy tiếp nhận đơn khiếu nại kỷ luật đảng của một đảng viên thuộc một đảng ủy trực thuộc cơ sở. Cán bộ thụ lý đề xuất áp dụng quy trình theo Quyết định 89-QĐ/TW (01/12/2022) vì "biểu mẫu đã quen dùng". Đồng chí xử lý đề xuất này thế nào?',
+        options: [
+          'Chấp nhận áp dụng tạm QĐ 89-QĐ/TW hết năm 2026 để đồng bộ hồ sơ năm.',
+          'Không chấp nhận; yêu cầu áp dụng ngay Quyết định 662-QĐ/TW (có hiệu lực từ 16/11/2026), thực hiện đúng trình tự tiếp nhận, lập đoàn kiểm tra, thẩm tra xác minh, dự thảo báo cáo và tổ chức hội nghị xem xét giải quyết khiếu nại.',
+          'Chuyển đơn trả về cấp dưới vì cấp trực thuộc cơ sở không thuộc phạm vi điều chỉnh.',
+          'Gộp quy trình giải quyết khiếu nại vào quy trình giám sát chuyên đề.'
+        ],
+        correct: 1,
+        citation: 'Điều 3 Quyết định số 662-QĐ/TW (16/11/2026) của Ban Bí thư',
+        explanation: 'Theo Điều 3 Quyết định 662-QĐ/TW, quyết định có hiệu lực kể từ ngày ký (16/11/2026) và thay thế hoàn toàn Quyết định 89-QĐ/TW ngày 01/12/2022 của Ban Bí thư. Do đơn khiếu nại được tiếp nhận ngày 02/12/2026, UBKT Thành ủy bắt buộc áp dụng quy trình giải quyết khiếu nại kỷ luật đảng tại Quyết định 662-QĐ/TW (phạm vi từ cấp ủy cấp tỉnh và tương đương đến cấp trực thuộc cơ sở).',
+        trap: 'Tuyệt đối không dùng thói quen hành chính để kéo dài hiệu lực văn bản đã bị thay thế — mọi sai sót về căn cứ quy trình đều khiến quyết định giải quyết khiếu nại dễ bị khiếu nại tiếp.'
+      },
+      {
+        id: 'c6',
+        pillar: 'org_ai',
+        code: 'Tình huống 06',
+        title: 'Giám sát công tác kiểm điểm, đánh giá xếp loại cuối năm 2026 tại địa bàn',
+        tag: 'QĐ 366 & HD đánh giá 2026',
+        scenario: 'Khi giám sát công tác kiểm điểm, xếp loại cuối năm 2026 tại một cơ quan trực thuộc, Kiểm tra viên phát hiện đơn vị thực hiện 2 việc: (a) lấy điểm trung bình cộng cơ học của 4 quý KPI để chốt thẳng mức xếp loại cuối năm mà không xem xét toàn diện tiêu chí chung 30 điểm; (b) đưa một đảng viên mới kết nạp được 4 tháng vào diện kiểm điểm và chấm điểm xếp loại. Nhận định nào chính xác?',
+        options: [
+          'Cả 2 việc đều đúng tinh thần đổi mới đánh giá theo KPI năm 2026.',
+          'Việc (a) đúng vì KPI hằng quý là căn cứ duy nhất; việc (b) sai.',
+          'Cả 2 việc đều chưa đúng quy định: không được cộng dồn cơ học kết quả các quý để quyết định mức cuối năm (phải chấm thang 100 điểm gồm 30 điểm tiêu chí chung + 70 điểm kết quả nhiệm vụ), và không kiểm điểm đối với đảng viên mới kết nạp chưa đủ 6 tháng.',
+          'Việc (a) sai; việc (b) đúng vì mọi đảng viên đều phải kiểm điểm cuối năm.'
+        ],
+        correct: 2,
+        citation: 'Quy định số 366-QĐ/TW (30/8/2025); Hướng dẫn 43-HD/BTCTW (31/10/2025), 02-HD/BTCTW (22/5/2026) & Hướng dẫn kiểm điểm cuối năm 2026',
+        explanation: 'Theo hướng dẫn kiểm điểm, đánh giá, xếp loại năm 2026 (triển khai QĐ 366-QĐ/TW, HD 43-HD/BTCTW và HD 02-HD/BTCTW): (a) đánh giá theo thang 100 điểm (30 điểm tiêu chí chung + 70 điểm kết quả thực hiện nhiệm vụ kế thừa KPI hằng quý), KHÔNG cộng dồn cơ học kết quả xếp loại các quý mà phải xem xét toàn diện cả năm; (b) KHÔNG thực hiện kiểm điểm đối với đảng viên mới kết nạp chưa đủ 6 tháng, bị đình chỉ sinh hoạt đảng hoặc được miễn công tác và sinh hoạt đảng.',
+        trap: 'Khi giám sát kiểm điểm cuối năm ở địa bàn, đây là 2 lỗi kỹ thuật phổ biến nhất cần chấn chỉnh kịp thời.'
+      },
+      {
+        id: 'c7',
+        pillar: 'org_ai',
+        code: 'Tình huống 07',
+        title: 'Thẩm định căn cứ xem xét tạm đình chỉ công tác và miễn nhiệm cán bộ',
+        tag: 'Quy định 377-QĐ/TW',
+        scenario: 'Trong hồ sơ đề nghị xem xét tạm đình chỉ công tác và miễn nhiệm một cán bộ lãnh đạo có dấu hiệu vi phạm nhưng chưa đến mức cách chức, cơ quan tham mưu trích dẫn căn cứ "Quy định 148-QĐ/TW năm 2024 và Quy định 41-QĐ/TW năm 2021 của Bộ Chính trị". Kiểm tra viên thẩm định hồ sơ phải yêu cầu chỉnh sửa thế nào?',
+        options: [
+          'Giữ nguyên vì Quy định 148-QĐ/TW mới ban hành năm 2024 nên vẫn còn hiệu lực song song.',
+          'Yêu cầu sửa lại toàn bộ căn cứ theo Quy định số 377-QĐ/TW ngày 08/10/2025 của Bộ Chính trị vì văn bản này đã hợp nhất và thay thế cả QĐ 148-QĐ/TW, QĐ 41-QĐ/TW, QĐ 80-QĐ/TW và QĐ 50-QĐ/TW.',
+          'Chỉ sửa QĐ 41-QĐ/TW sang QĐ 377-QĐ/TW, giữ nguyên QĐ 148-QĐ/TW.',
+          'Chuyển sang áp dụng hình thức từ chức thay cho miễn nhiệm để rút ngắn thủ tục.'
+        ],
+        correct: 1,
+        citation: 'Điều 5 & Điều khoản hiệu lực thi hành Quy định số 377-QĐ/TW (08/10/2025) của Bộ Chính trị',
+        explanation: 'Theo điều khoản hiệu lực thi hành, Quy định 377-QĐ/TW (08/10/2025) có hiệu lực kể từ ngày ký và thay thế đồng thời 6 văn bản cũ: QĐ 80-QĐ/TW (2022), QĐ 50-QĐ/TW (2021), QĐ 41-QĐ/TW (2021), QĐ 148-QĐ/TW (2024), TB 20-TB/TW (2022) và KL 165-KL/TW (2025). Mọi hồ sơ về phân cấp quản lý (Điều 5), tạm đình chỉ công tác, từ chức (tự nguyện xin thôi) và miễn nhiệm (chấm dứt chức vụ khi chưa đến mức cách chức) đều phải dẫn chiếu Quy định 377-QĐ/TW.',
+        trap: 'Rất nhiều hồ sơ cơ sở vẫn copy mẫu cũ trích dẫn QĐ 80, QĐ 41 hoặc QĐ 148 đã hết hiệu lực.'
+      },
+      {
+        id: 'c8',
+        pillar: 'process',
+        code: 'Tình huống 08',
+        title: 'Xác minh bản kê khai tài sản, thu nhập cuối năm 2026 theo ngưỡng mới',
+        tag: 'NĐ 164/2026/NĐ-CP & QĐ 56',
+        scenario: 'Khi Tổ xác minh tài sản, thu nhập của UBKT Thành ủy kiểm tra bản kê khai cuối năm 2026 của một cán bộ thuộc diện Ban Thường vụ Thành ủy quản lý, phát hiện: (1) cán bộ có khoản tiền gửi tiết kiệm 120 triệu đồng không kê khai; (2) cán bộ sở hữu tài sản số trị giá quy đổi 220 triệu đồng nhưng không kê khai vì cho rằng "tài sản số không thuộc diện kê khai". Nhận định nào chính xác theo Nghị định 164/2026/NĐ-CP (hiệu lực từ 01/7/2026)?',
+        options: [
+          'Cả 2 khoản đều phải kê khai vì ngưỡng kê khai là từ 50 triệu đồng trở lên.',
+          'Khoản tiết kiệm 120 triệu đồng chưa đến ngưỡng phải kê khai (dưới 150 triệu đồng), nhưng khoản tài sản số 220 triệu đồng BẮT BUỘC phải kê khai vì Nghị định 164/2026/NĐ-CP đã đưa "tài sản số" từ 150 triệu đồng trở lên vào danh mục kê khai.',
+          'Cả 2 khoản đều không phải kê khai vì tài sản số chưa có biểu mẫu riêng.',
+          'Cả 2 khoản chỉ cần giải trình miệng với Tổ xác minh, không cần lập Kết luận xác minh.'
+        ],
+        correct: 1,
+        citation: 'Khoản 1 Điều 9 & Khoản 2 Điều 28 Nghị định số 164/2026/NĐ-CP (15/5/2026, hiệu lực 01/7/2026); Điều 34 Luật PCTN (sửa đổi bởi Luật 132/2025/QH15)',
+        explanation: 'Theo Khoản 1 Điều 9 Nghị định 164/2026/NĐ-CP, ngưỡng giá trị phải kê khai đối với tiền, kim khí quý/đá quý, cổ phiếu/vốn góp, TÀI SẢN SỐ, tài sản khác và khoản nợ là từ 150 triệu đồng trở lên. Do đó, khoản tiết kiệm 120 triệu đồng chưa đến ngưỡng (nếu không có khoản tiền mặt/tiền gửi khác cộng gộp đủ 150 triệu), còn tài sản số 220 triệu đồng BẮT BUỘC phải kê khai. Theo Khoản 2 Điều 28, trong 10 ngày kể từ ngày nhận Báo cáo kết quả xác minh (phức tạp không quá 20 ngày), người ra quyết định phải ban hành Kết luận xác minh.',
+        trap: 'Cần kiểm tra tổng giá trị quy đổi của toàn bộ nhóm tiền (tiền mặt, tiền cho vay, tiền gửi...) và không bỏ sót danh mục mới "Tài sản số" từ kỳ kê khai cuối năm 2026.'
+      },
+      {
+        id: 'c9',
+        pillar: 'discipline',
+        code: 'Tình huống 09',
+        title: 'Kỷ luật tổ chức đảng đã sáp nhập và tình tiết xóa dữ liệu số theo QĐ 212-QĐ/TW',
+        tag: 'Quy định 212-QĐ/TW',
+        scenario: 'UBKT Thành ủy kết luận một Đảng ủy đơn vị trước đây có vi phạm đến mức Cảnh cáo, nhưng hiện đơn vị đó đã hợp nhất vào một Đảng bộ mới sau sắp xếp bộ máy. Đồng thời, trong quá trình thẩm tra, một đảng viên liên quan đã chỉ đạo xóa dữ liệu trên hệ thống số để che giấu hồ sơ chứng cứ. Theo Quy định 212-QĐ/TW (17/8/2026), phương án nào đúng?',
+        options: [
+          'Không xem xét kỷ luật tổ chức đảng nữa vì tổ chức đảng cũ đã kết thúc hoạt động; chỉ nhắc nhở đảng viên xóa dữ liệu.',
+          'Vẫn xem xét, kết luận và thi hành kỷ luật tổ chức đảng theo Điều 1, công bố quyết định kỷ luật tại tổ chức đảng đã tiếp nhận việc hợp nhất (hoặc tổ chức đảng cấp trên trực tiếp theo K7 Điều 2); đồng thời áp dụng tình tiết tăng nặng đối với đảng viên có hành vi xóa dữ liệu, lợi dụng công nghệ để che giấu chứng cứ (Điều 6).',
+          'Chỉ ghi nhận vi phạm vào biên bản lưu nội bộ, không công bố quyết định kỷ luật vì sợ ảnh hưởng tổ chức đảng mới.',
+          'Áp dụng Quy định 69-QĐ/TW và Quy định 264-QĐ/TW để xử lý vì hành vi xảy ra trước khi hợp nhất.'
+        ],
+        correct: 1,
+        citation: 'Điều 1; Khoản 7 Điều 2; Điểm c Khoản 2 Điều 6 Quy định số 212-QĐ/TW (17/8/2026)',
+        explanation: 'Theo Điều 1 và Khoản 7 Điều 2 Quy định 212-QĐ/TW (thay thế QĐ 69-QĐ/TW và QĐ 264-QĐ/TW), phạm vi kỷ luật áp dụng cả với tổ chức đảng đã giải thể, kết thúc hoạt động, chuyển giao, chia tách, sáp nhập, hợp nhất; việc công bố quyết định kỷ luật thực hiện ở tổ chức đảng đã tiếp nhận hoặc tổ chức đảng cấp trên trực tiếp. Theo Điểm c Khoản 2 Điều 6, hành vi chỉ đạo xóa dữ liệu, lợi dụng khoa học, công nghệ, chuyển đổi số để hợp thức hóa, che giấu hồ sơ, tài liệu là tình tiết tăng nặng mức kỷ luật.',
+        trap: 'Tuyệt đối không cho rằng tổ chức đảng đã sáp nhập/giải thể là "hết đối tượng kỷ luật", và phải vận dụng đúng tình tiết tăng nặng mới về xóa dữ liệu số tại Điều 6 Quy định 212-QĐ/TW.'
+      }
+    ];
+
+    const LIBRARY_DOCS = [
+      { id: 'nq05', code: '05-NQ/TW', date: '07/4/2026', issuer: 'BCH Trung ương khóa XIV', cat: 'Kiểm tra - Giám sát', status: 'Còn hiệu lực', replaces: 'Tổng kết NQ 14-NQ/TW (khóa X)', summary: 'Nghị quyết Hội nghị TW 2 khóa XIV về đổi mới, nâng cao hiệu lực công tác kiểm tra, giám sát và kỷ luật đảng.' },
+      { id: 'qd225', code: '225-QĐ/TW', date: '14/10/2026', issuer: 'BCH Trung ương', cat: 'Kiểm tra - Giám sát', status: 'Còn hiệu lực', replaces: 'Thay thế QĐ 21-QĐ/TW (11/4/2026)', summary: 'Quy định về công tác kiểm tra, giám sát và kỷ luật của Đảng; UBKT lập từ đảng ủy trực thuộc cơ sở trở lên, xã/phường/đặc khu 3–7 UV chuyên trách.' },
+      { id: 'qd662', code: '662-QĐ/TW', date: '16/11/2026', issuer: 'Ban Bí thư', cat: 'Kiểm tra - Giám sát', status: 'Còn hiệu lực', replaces: 'Thay thế QĐ 89-QĐ/TW (01/12/2022)', summary: 'Quy trình kiểm tra, giám sát, thi hành kỷ luật đảng, giải quyết tố cáo, khiếu nại kỷ luật từ cấp ủy cấp tỉnh đến cấp trực thuộc cơ sở.' },
+      { id: 'qd207', code: '207-QĐ/TW', date: '26/7/2026', issuer: 'BCH Trung ương', cat: 'Kỷ luật Đảng', status: 'Còn hiệu lực', replaces: 'Thay thế quy định cũ về 19 điều', summary: 'Quy định về những điều đảng viên không được làm (19 điều), siết chặt liêm chính, trách nhiệm công vụ và không gian mạng.' },
+      { id: 'hd02kt', code: '02-HD/UBKTTW', date: '28/7/2026', issuer: 'UBKT Trung ương', cat: 'Kỷ luật Đảng', status: 'Còn hiệu lực', replaces: 'Hướng dẫn thi hành QĐ 207-QĐ/TW', summary: 'Giải thích rõ Người thân vs Người thân thích, né tránh đùn đẩy, cấm dùng AI/nền tảng số tạo nội dung giả, siết kê khai tài sản.' },
+      { id: 'qd212', code: '212-QĐ/TW', date: '17/8/2026', issuer: 'Bộ Chính trị', cat: 'Kỷ luật Đảng', status: 'Còn hiệu lực', replaces: 'Thay thế QĐ 69-QĐ/TW (2022) & QĐ 264-QĐ/TW (2025)', summary: 'Kỷ luật tổ chức đảng, đảng viên vi phạm: mở rộng phạm vi tổ chức sáp nhập/kết thúc hoạt động (Đ1), thể chế hóa xin lỗi oan sai (K6 Đ2), bổ sung tạm giam (K9 Đ2), liên thông 5/30 ngày, thời hiệu (Đ4) và tăng nặng hành vi xóa dữ liệu số (Đ6).' },
+      { id: 'hd03kt', code: '03-HD/UBKTTW', date: '23/9/2026', issuer: 'UBKT Trung ương', cat: 'Kỷ luật Đảng', status: 'Còn hiệu lực', replaces: 'Hướng dẫn thi hành QĐ 212-QĐ/TW', summary: 'Cụ thể hóa tình tiết tăng nặng (vi phạm nhiều lần tính cả hành chính/đoàn thể/pháp luật; vi phạm có tổ chức) và bảo vệ cán bộ đổi mới sáng tạo.' },
+      { id: 'qd377', code: '377-QĐ/TW', date: '08/10/2025', issuer: 'Bộ Chính trị', cat: 'Công tác cán bộ', status: 'Còn hiệu lực', replaces: 'Thay thế QĐ 80, 50, 41, 148; TB 20; KL 165', summary: 'Phân cấp quản lý cán bộ và quy hoạch, bổ nhiệm, giới thiệu ứng cử, tạm đình chỉ công tác, cho thôi giữ chức vụ, từ chức, miễn nhiệm (kèm 6 phụ lục).' },
+      { id: 'kl198', code: '198-KL/TW', date: '08/10/2025', issuer: 'Bộ Chính trị', cat: 'Công tác cán bộ', status: 'Còn hiệu lực', replaces: 'Đồng bộ với QĐ 377-QĐ/TW', summary: 'Chủ trương đánh giá đối với cán bộ lãnh đạo, quản lý trong hệ thống chính trị.' },
+      { id: 'qd366', code: '366-QĐ/TW & HD 43, 02', date: '08/2025 – 05/2026', issuer: 'Bộ Chính trị & Ban TCTW', cat: 'Công tác cán bộ', status: 'Còn hiệu lực', replaces: 'Cập nhật hướng dẫn kiểm điểm 2026', summary: 'Kiểm điểm, đánh giá xếp loại chất lượng hằng năm theo thang 100 điểm (30 điểm tiêu chí chung + 70 điểm kết quả nhiệm vụ kế thừa KPI hằng quý).' },
+      { id: 'qd208', code: '208-QĐ/TW', date: '26/7/2026', issuer: 'BCH Trung ương', cat: 'Ngành Tổ chức', status: 'Còn hiệu lực', replaces: 'Thay thế QĐ 20-QĐ/TW / 294-QĐ/TW', summary: 'Quy định thi hành Điều lệ Đảng, đồng bộ mô hình tổ chức đảng cấp xã, phường, đặc khu và quy tắc lập/giải thể chi bộ.' },
+      { id: 'qd221', code: '221-QĐ/TW', date: '05/10/2026', issuer: 'Bộ Chính trị', cat: 'Ngành Tổ chức', status: 'Còn hiệu lực', replaces: 'Cập nhật quản lý ĐV nơi cư trú', summary: 'Trách nhiệm của đảng viên đang công tác đối với tổ chức đảng và Nhân dân nơi cư trú (phân loại rõ 4 nhóm đối tượng).' },
+      { id: 'nq04', code: '04-NQ/TW', date: '01/4/2026', issuer: 'BCH Trung ương khóa XIV', cat: 'Kiểm soát TSTN & PCTN', status: 'Còn hiệu lực', replaces: 'Định hướng mới khóa XIV', summary: 'Tăng cường sự lãnh đạo của Đảng đối với công tác phòng, chống tham nhũng, lãng phí, tiêu cực (phòng ngừa từ gốc, kiểm soát quyền lực là cốt lõi).' },
+      { id: 'qd230', code: '230-QĐ/TW & 205-QĐ/TW', date: '26/6 & 25/11/2026', issuer: 'Bộ Chính trị & Ban Bí thư', cat: 'Kiểm soát TSTN & PCTN', status: 'Còn hiệu lực', replaces: '230 thay QĐ 199-QĐ/TW (2024)', summary: 'Chức năng, nhiệm vụ, quyền hạn, tổ chức bộ máy của Ban Chỉ đạo PCTN, lãng phí, tiêu cực Trung ương (205) và tỉnh, thành phố (230).' },
+      { id: 'nd164', code: 'NĐ 164/2026 & QĐ 56-QĐ/TW', date: '15/5/2026 (HL 01/7/2026)', issuer: 'Chính phủ & Bộ Chính trị', cat: 'Kiểm soát TSTN & PCTN', status: 'Còn hiệu lực', replaces: 'NĐ 164 thay NĐ 130/2020; QĐ 56 tiếp tục áp dụng', summary: 'Kiểm soát tài sản, thu nhập: nâng ngưỡng kê khai lên 150 triệu đồng, bổ sung "Tài sản số", tiêu chí xác minh 5 năm, hạn kết luận 10–20 ngày, lưu hồ sơ 15 ngày.' },
+      { id: 'hd31', code: '836-QĐ & 31-HD/VPTW', date: '28/11 & 15/12/2026', issuer: 'Văn phòng TW Đảng', cat: 'Chuyển đổi số & AI', status: 'Còn hiệu lực', replaces: 'Văn bản mới ban hành cuối 2026', summary: 'Danh mục nền tảng số dùng chung các cơ quan Đảng v1.0 (836-QĐ/VPTW) và Hướng dẫn triển khai, quản trị, sử dụng AI trong các cơ quan Đảng (31-HD/VPTW).' }
+    ];
+
+    // =========================================================
+    // 2. STATE MANAGEMENT (SAFE LOCALSTORAGE)
+    // =========================================================
+    const STORAGE_KEY = 'ktgs_learning_2026_v1';
+    const DEFAULT_STATE = {
+      activeTab: 'roadmap',
+      completedLessons: {},
+      lessonNotes: {},
+      flashcardStatus: {},
+      caseAnswers: {},
+      selectedCaseId: 'c1',
+      diffFilter: 'Tất cả',
+      diffQuery: '',
+      fcFilter: 'Tất cả',
+      fcOrder: FLASHCARDS.map(c => c.id),
+      fcIndex: 0,
+      fcFlipped: false,
+      libFilter: 'Tất cả',
+      libQuery: '',
+      timerPreset: 15,
+      timerSeconds: 900,
+      studyDates: [],
+      dailyLog: {},
+      customCards: [],
+      cardOverrides: {},
+      cardSchedule: {},
+      pinnedDiffs: [],
+      pinnedDocs: [],
+      fontScale: 'normal',
+      customCases: [],
+      darkMode: false,
+      quizHistory: [],
+      fcMode: 'study',
+      fcQuery: ''
+    };
+
+    function cloneDefaultState() {
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneDefaultState();
+        const parsed = JSON.parse(raw);
+        const base = cloneDefaultState();
+        return {
+          ...base,
+          ...parsed,
+          completedLessons: (parsed.completedLessons && typeof parsed.completedLessons === 'object') ? parsed.completedLessons : {},
+          lessonNotes: (parsed.lessonNotes && typeof parsed.lessonNotes === 'object') ? parsed.lessonNotes : {},
+          flashcardStatus: (parsed.flashcardStatus && typeof parsed.flashcardStatus === 'object') ? parsed.flashcardStatus : {},
+          caseAnswers: (parsed.caseAnswers && typeof parsed.caseAnswers === 'object') ? parsed.caseAnswers : {},
+          studyDates: Array.isArray(parsed.studyDates) ? parsed.studyDates : [],
+          dailyLog: (parsed.dailyLog && typeof parsed.dailyLog === 'object') ? parsed.dailyLog : {},
+          customCards: Array.isArray(parsed.customCards) ? parsed.customCards : [],
+          cardOverrides: (parsed.cardOverrides && typeof parsed.cardOverrides === 'object') ? parsed.cardOverrides : {},
+          cardSchedule: (parsed.cardSchedule && typeof parsed.cardSchedule === 'object') ? parsed.cardSchedule : {},
+          pinnedDiffs: Array.isArray(parsed.pinnedDiffs) ? parsed.pinnedDiffs : [],
+          pinnedDocs: Array.isArray(parsed.pinnedDocs) ? parsed.pinnedDocs : [],
+          fontScale: ['normal', 'large', 'xlarge'].includes(parsed.fontScale) ? parsed.fontScale : 'normal',
+          customCases: Array.isArray(parsed.customCases) ? parsed.customCases : [],
+          darkMode: !!parsed.darkMode,
+          quizHistory: Array.isArray(parsed.quizHistory) ? parsed.quizHistory.slice(0, 20) : [],
+          fcOrder: Array.isArray(parsed.fcOrder) ? parsed.fcOrder : base.fcOrder,
+          fcFlipped: false
+        };
+      } catch (e) {
+        return cloneDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        const toSave = {
+          activeTab: state.activeTab,
+          completedLessons: state.completedLessons,
+          lessonNotes: state.lessonNotes,
+          flashcardStatus: state.flashcardStatus,
+          caseAnswers: state.caseAnswers,
+          selectedCaseId: state.selectedCaseId,
+          timerPreset: state.timerPreset,
+          studyDates: state.studyDates,
+          dailyLog: state.dailyLog,
+          customCards: state.customCards,
+          cardOverrides: state.cardOverrides,
+          cardSchedule: state.cardSchedule,
+          pinnedDiffs: state.pinnedDiffs,
+          pinnedDocs: state.pinnedDocs,
+          fontScale: state.fontScale,
+          customCases: state.customCases,
+          darkMode: state.darkMode,
+          quizHistory: state.quizHistory
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+      } catch (e) {
+        // Ignore storage quota / sandbox restrictions
+      }
+    }
+
+    let state = loadState();
+    let timerInterval = null;
+    let timerRunning = false;
+    let masteryChartInstance = null;
+    let toastTimeout = null;
+
+    // =========================================================
+    // 3. UTILITIES & TOAST
+    // =========================================================
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      const txt = document.getElementById('toast-message');
+      if (!el || !txt) return;
+      txt.textContent = msg;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }, 2800);
+    }
+
+    function getTodayKey() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function recordDailyActivity(type) {
+      const today = getTodayKey();
+      if (!Array.isArray(state.studyDates)) state.studyDates = [];
+      if (!state.studyDates.includes(today)) state.studyDates.push(today);
+      if (!state.dailyLog || typeof state.dailyLog !== 'object') state.dailyLog = {};
+      if (!state.dailyLog[today]) state.dailyLog[today] = { lessons: 0, cards: 0, cases: 0 };
+      if (type === 'lesson') state.dailyLog[today].lessons += 1;
+      if (type === 'card') state.dailyLog[today].cards += 1;
+      if (type === 'case') state.dailyLog[today].cases += 1;
+    }
+
+    function computeStreakDays() {
+      if (!Array.isArray(state.studyDates) || !state.studyDates.length) return 0;
+      const set = new Set(state.studyDates);
+      let streak = 0;
+      const d = new Date();
+      // Check today or yesterday as streak anchor
+      const todayStr = getTodayKey();
+      if (!set.has(todayStr)) {
+        d.setDate(d.getDate() - 1);
+      }
+      while (true) {
+        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        if (set.has(key)) {
+          streak += 1;
+          d.setDate(d.getDate() - 1);
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    function renderDailyMission() {
+      const today = getTodayKey();
+      const parts = today.split('-');
+      const dateLabel = document.getElementById('daily-date-label');
+      if (dateLabel) dateLabel.textContent = `${parts[2]}/${parts[1]}/${parts[0]}`;
+
+      const log = (state.dailyLog && state.dailyLog[today]) || { lessons: 0, cards: 0, cases: 0 };
+      const missions = [
+        { done: log.lessons >= 1, label: 'Hoàn thành 1 chuyên đề lộ trình', progress: `${Math.min(log.lessons, 1)}/1`, tab: 'roadmap' },
+        { done: log.cards >= 3, label: 'Ôn ít nhất 3 thẻ ghi nhớ 3D', progress: `${Math.min(log.cards, 3)}/3`, tab: 'flashcards' },
+        { done: log.cases >= 1, label: 'Giải 1 tình huống thực chiến', progress: `${Math.min(log.cases, 1)}/1`, tab: 'cases' }
+      ];
+
+      const listEl = document.getElementById('daily-mission-list');
+      if (listEl) {
+        listEl.innerHTML = missions.map(m => `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border ${m.done ? 'bg-emerald-50/70 border-emerald-200 text-emerald-900' : 'bg-slate-50 border-slate-200 text-slate-700'}">
+            <div class="flex items-center gap-2 min-w-0">
+              <i data-lucide="${m.done ? 'check-circle-2' : 'circle'}" class="w-4 h-4 shrink-0 ${m.done ? 'text-emerald-600' : 'text-slate-400'}"></i>
+              <span class="text-xs sm:text-sm font-medium ${m.done ? 'line-through opacity-80' : ''}">${escapeHtml(m.label)}</span>
+            </div>
+            <span class="text-xs font-bold px-2 py-0.5 rounded-full ${m.done ? 'bg-emerald-100 text-emerald-800' : 'bg-white text-slate-600 border border-slate-200'}">${m.progress}</span>
+          </div>
+        `).join('');
+      }
+
+      const allC = getAllCases();
+      const nextCase = allC.find(c => !state.caseAnswers[c.id]) || allC[0];
+      const lbl = document.getElementById('btn-next-action-label');
+      if (lbl) {
+        lbl.textContent = state.caseAnswers[nextCase.id] ? 'Ôn lại Tình huống thực chiến' : `Giải ngay ${nextCase.code} (${nextCase.tag})`;
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getAllFlashcards() {
+      const defaults = FLASHCARDS.map(c => {
+        const ov = (state.cardOverrides && state.cardOverrides[c.id]) || null;
+        return ov ? { ...c, ...ov, id: c.id, isDefault: true, isEdited: true } : { ...c, isDefault: true, isEdited: false };
+      });
+      const customs = (Array.isArray(state.customCards) ? state.customCards : []).map(c => ({
+        ...c, isDefault: false, isEdited: false
+      }));
+      return [...defaults, ...customs];
+    }
+
+    function syncFcOrder() {
+      const allIds = getAllFlashcards().map(c => c.id);
+      const valid = new Set(allIds);
+      const kept = (Array.isArray(state.fcOrder) ? state.fcOrder : []).filter(id => valid.has(id));
+      const keptSet = new Set(kept);
+      const missing = allIds.filter(id => !keptSet.has(id));
+      state.fcOrder = [...kept, ...missing];
+    }
+
+    function isCardDueToday(cardId) {
+      const sch = state.cardSchedule && state.cardSchedule[cardId];
+      if (!sch || !sch.nextReviewDate) return true;
+      return sch.nextReviewDate <= getTodayKey();
+    }
+
+    function updateCardSchedule(cardId, rate) {
+      if (!state.cardSchedule || typeof state.cardSchedule !== 'object') state.cardSchedule = {};
+      const prev = state.cardSchedule[cardId] || { intervalDays: 0, reps: 0 };
+      let intervalDays = 0;
+      let reps = prev.reps || 0;
+      if (rate === 'hard') {
+        intervalDays = 0;
+        reps = 0;
+      } else if (rate === 'review') {
+        intervalDays = 2;
+        reps = Math.max(1, reps);
+      } else if (rate === 'mastered') {
+        if (reps <= 0) intervalDays = 7;
+        else if (reps === 1) intervalDays = 14;
+        else intervalDays = Math.min(60, (prev.intervalDays || 14) * 2);
+        reps += 1;
+      }
+      const next = new Date();
+      next.setDate(next.getDate() + intervalDays);
+      const nextReviewDate = `${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, '0')}-${String(next.getDate()).padStart(2, '0')}`;
+      state.cardSchedule[cardId] = { intervalDays, reps, nextReviewDate };
+    }
+
+    function formatNextReviewLabel(cardId) {
+      const sch = state.cardSchedule && state.cardSchedule[cardId];
+      if (!sch || !sch.nextReviewDate) return 'Đến hạn hôm nay';
+      if (sch.nextReviewDate <= getTodayKey()) return 'Đến hạn hôm nay';
+      const p = sch.nextReviewDate.split('-');
+      return `Ôn lại: ${p[2]}/${p[1]}`;
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg || 'Đã sao chép vào bộ nhớ tạm.');
+        }).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function getAllCases() {
+      const defaults = CASES.map(c => ({ ...c, isCustom: false }));
+      const customs = (Array.isArray(state.customCases) ? state.customCases : []).map(c => ({ ...c, isCustom: true }));
+      return [...defaults, ...customs];
+    }
+
+    function applyFontScale() {
+      const root = document.documentElement;
+      root.classList.remove('font-large', 'font-xlarge');
+      let label = 'A';
+      if (state.fontScale === 'large') {
+        root.classList.add('font-large');
+        label = 'A+';
+      } else if (state.fontScale === 'xlarge') {
+        root.classList.add('font-xlarge');
+        label = 'A++';
+      }
+      const el = document.getElementById('font-scale-label');
+      if (el) el.textContent = label;
+    }
+
+    function applyDarkMode() {
+      const root = document.documentElement;
+      root.classList.toggle('dark', !!state.darkMode);
+      const icon = document.getElementById('dark-mode-icon');
+      if (icon) {
+        icon.setAttribute('data-lucide', state.darkMode ? 'sun' : 'moon');
+        if (window.lucide) lucide.createIcons();
+      }
+      if (masteryChartInstance) {
+        const tickColor = state.darkMode ? '#CBD5E1' : '#334155';
+        const gridColor = state.darkMode ? '#334155' : '#F1F5F9';
+        masteryChartInstance.options.scales.x.ticks.color = tickColor;
+        masteryChartInstance.options.scales.y.ticks.color = tickColor;
+        masteryChartInstance.options.scales.y.grid.color = gridColor;
+        masteryChartInstance.update();
+      }
+    }
+
+    function computePillarScores() {
+      const allCards = getAllFlashcards();
+      const allCases = getAllCases();
+      return PILLARS.map(p => {
+        const lessons = ROADMAP_WEEKS.flatMap(w => w.lessons).filter(l => l.pillar === p.id);
+        const cards = allCards.filter(c => c.pillar === p.id);
+        const cases = allCases.filter(c => c.pillar === p.id);
+
+        const lessonDone = lessons.filter(l => state.completedLessons[l.id]).length;
+        const cardMastered = cards.filter(c => state.flashcardStatus[c.id] === 'mastered').length;
+        const cardReview = cards.filter(c => state.flashcardStatus[c.id] === 'review').length;
+        const caseCorrect = cases.filter(c => state.caseAnswers[c.id] && state.caseAnswers[c.id].isCorrect).length;
+
+        const maxPoints = lessons.length * 10 + cards.length * 10 + cases.length * 15;
+        const earned = lessonDone * 10 + cardMastered * 10 + cardReview * 5 + caseCorrect * 15;
+        return maxPoints > 0 ? Math.round((earned / maxPoints) * 100) : 0;
+      });
+    }
+
+    // =========================================================
+    // 4. RENDERING FUNCTIONS
+    // =========================================================
+    function renderHeaderAndKPIs() {
+      const allLessons = ROADMAP_WEEKS.flatMap(w => w.lessons);
+      const lessonsDone = allLessons.filter(l => state.completedLessons[l.id]).length;
+      const lessonsPct = allLessons.length ? Math.round((lessonsDone / allLessons.length) * 100) : 0;
+
+      const allCards = getAllFlashcards();
+      const cardsMastered = allCards.filter(c => state.flashcardStatus[c.id] === 'mastered').length;
+      const cardsPct = allCards.length ? Math.round((cardsMastered / allCards.length) * 100) : 0;
+
+      const allCases = getAllCases();
+      const validCaseIds = new Set(allCases.map(c => c.id));
+      const casesSolved = Object.keys(state.caseAnswers).filter(id => validCaseIds.has(id)).length;
+      const casesCorrect = Object.entries(state.caseAnswers).filter(([id, a]) => validCaseIds.has(id) && a.isCorrect).length;
+      const casesPct = allCases.length ? Math.round((casesSolved / allCases.length) * 100) : 0;
+
+      const streakDays = computeStreakDays();
+      const totalActivities = lessonsDone + Object.keys(state.flashcardStatus).length + casesSolved;
+      document.getElementById('streak-text').textContent = streakDays > 0 ? `Chuỗi ${streakDays} ngày • ${totalActivities} mục` : `${totalActivities} mục đã học`;
+      renderDailyMission();
+
+      document.getElementById('kpi-lessons').textContent = `${lessonsDone}/${allLessons.length}`;
+      document.getElementById('kpi-lessons-pct').textContent = `${lessonsPct}%`;
+      document.getElementById('bar-lessons').style.width = `${lessonsPct}%`;
+
+      document.getElementById('kpi-cards').textContent = `${cardsMastered}/${allCards.length}`;
+      document.getElementById('bar-cards').style.width = `${cardsPct}%`;
+
+      document.getElementById('kpi-cases').textContent = `${casesSolved}/${allCases.length}`;
+      document.getElementById('kpi-cases-acc').textContent = casesSolved > 0 ? `Đúng ${casesCorrect}/${casesSolved}` : 'Chưa giải';
+      document.getElementById('bar-cases').style.width = `${casesPct}%`;
+
+      renderChart();
+    }
+
+    function renderChart() {
+      const canvas = document.getElementById('masteryChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      const scores = computePillarScores();
+      const labels = PILLARS.map(p => p.short);
+
+      if (masteryChartInstance) {
+        masteryChartInstance.data.datasets[0].data = scores;
+        masteryChartInstance.update();
+        return;
+      }
+
+      masteryChartInstance = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{
+            label: 'Mức độ thành thạo (%)',
+            data: scores,
+            backgroundColor: ['#991B1B', '#B45309', '#0F766E', '#1E3A8A'],
+            borderRadius: 8,
+            maxBarThickness: 48
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `Thành thạo: ${ctx.parsed.y}%`
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100,
+              ticks: { callback: (v) => v + '%', font: { size: 11 } },
+              grid: { color: '#F1F5F9' }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { size: 12, weight: '600' }, color: '#334155' }
+            }
+          }
+        }
+      });
+    }
+
+    function renderRoadmap() {
+      const container = document.getElementById('roadmap-weeks-container');
+      container.innerHTML = ROADMAP_WEEKS.map(w => {
+        const doneCount = w.lessons.filter(l => state.completedLessons[l.id]).length;
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+            <div class="p-4 sm:p-5 bg-slate-50 border-b border-slate-200 flex items-start justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-red-100 text-red-800">${escapeHtml(w.badge)}</span>
+                  <span class="text-xs font-semibold text-slate-500">${doneCount}/${w.lessons.length} hoàn thành</span>
+                </div>
+                <h3 class="text-sm sm:text-base font-bold text-slate-900">${escapeHtml(w.title)}</h3>
+                <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(w.subtitle)}</p>
+              </div>
+            </div>
+            <div class="divide-y divide-slate-100 flex-1">
+              ${w.lessons.map(lesson => {
+                const isDone = !!state.completedLessons[lesson.id];
+                const noteVal = state.lessonNotes[lesson.id] || '';
+                return `
+                  <div class="p-4 space-y-2.5">
+                    <div class="flex items-start gap-3">
+                      <button type="button" data-lesson-toggle="${lesson.id}" class="mt-0.5 w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 transition cursor-pointer ${isDone ? 'bg-emerald-600 border-emerald-600 text-white' : 'border-slate-300 hover:border-red-700'}" aria-label="Đánh dấu hoàn thành">
+                        ${isDone ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+                      </button>
+                      <div class="flex-1 min-w-0">
+                        <p class="text-sm font-semibold ${isDone ? 'line-through text-slate-400' : 'text-slate-900'}">${escapeHtml(lesson.title)}</p>
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">${escapeHtml(lesson.summary)}</p>
+                        <div class="mt-2.5 flex flex-wrap items-center gap-2">
+                          <button type="button" data-jump-tab="${lesson.linkTab}" data-jump-id="${lesson.linkId}" class="inline-flex items-center gap-1 text-xs font-semibold text-red-800 bg-red-50 hover:bg-red-100 px-2.5 py-1 rounded-lg transition cursor-pointer">
+                            <i data-lucide="external-link" class="w-3 h-3"></i>
+                            <span>Thực hành ngay</span>
+                          </button>
+                          <button type="button" data-note-toggle="${lesson.id}" class="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-2.5 py-1 rounded-lg transition cursor-pointer">
+                            <i data-lucide="edit-3" class="w-3 h-3"></i>
+                            <span>${noteVal ? 'Sửa ghi chú' : 'Ghi chú'}</span>
+                          </button>
+                        </div>
+                        <div id="note-box-${lesson.id}" class="${noteVal ? '' : 'hidden'} mt-2.5">
+                          <textarea data-note-input="${lesson.id}" rows="2" placeholder="Ghi chú điểm cần lưu ý cho địa bàn phụ trách..." class="w-full text-xs p-2.5 rounded-xl border border-slate-200 bg-amber-50/40 focus:outline-none focus:ring-2 focus:ring-red-700/20 focus:border-red-700">${escapeHtml(noteVal)}</textarea>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderDiff() {
+      const pinDiffCount = Array.isArray(state.pinnedDiffs) ? state.pinnedDiffs.length : 0;
+      const cats = ['Tất cả', `Đã ghim (${pinDiffCount})`, 'Kiểm tra - Giám sát', 'Kỷ luật Đảng', 'Công tác cán bộ', 'Ngành Tổ chức', 'Kiểm soát TSTN & PCTN', 'Chuyển đổi số & AI'];
+      document.getElementById('diff-filters').innerHTML = cats.map(c => `
+        <button type="button" data-diff-cat="${escapeHtml(c)}" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${state.diffFilter === c ? 'bg-red-800 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${escapeHtml(c)}</button>
+      `).join('');
+
+      const q = state.diffQuery.trim().toLowerCase();
+      const filtered = DIFF_ITEMS.filter(item => {
+        const isPinned = Array.isArray(state.pinnedDiffs) && state.pinnedDiffs.includes(item.id);
+        const matchCat = state.diffFilter === 'Tất cả' || (state.diffFilter.startsWith('Đã ghim') ? isPinned : item.category === state.diffFilter);
+        const text = `${item.title} ${item.oldTitle} ${item.oldPoints.join(' ')} ${item.newTitle} ${item.newPoints.join(' ')} ${item.trap}`.toLowerCase();
+        const matchQ = !q || text.includes(q);
+        return matchCat && matchQ;
+      });
+
+      const container = document.getElementById('diff-cards-container');
+      if (!filtered.length) {
+        container.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">Không tìm thấy nội dung so sánh phù hợp với từ khóa "${escapeHtml(state.diffQuery)}".</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => `
+        <article id="diff-${item.id}" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">${escapeHtml(item.title)}</h3>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-red-50 text-red-800 border border-red-100">${escapeHtml(item.category)}</span>
+              <button type="button" data-pin-diff="${escapeHtml(item.id)}" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full border transition cursor-pointer ${state.pinnedDiffs.includes(item.id) ? 'bg-amber-100 text-amber-900 border-amber-300' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'}" title="Ghim để tra cứu nhanh">
+                <i data-lucide="pin" class="w-3 h-3"></i>
+                <span>${state.pinnedDiffs.includes(item.id) ? 'Đã ghim' : 'Ghim'}</span>
+              </button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200">
+            <div class="p-5 bg-slate-50/40">
+              <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+                <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+                <span>${escapeHtml(item.oldTitle)}</span>
+              </div>
+              <ul class="space-y-2 text-sm text-slate-600 list-disc pl-4">
+                ${item.oldPoints.map(pt => `<li>${escapeHtml(pt)}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="p-5 bg-emerald-50/20">
+              <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-800 mb-3">
+                <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                <span>${escapeHtml(item.newTitle)}</span>
+              </div>
+              <ul class="space-y-2 text-sm text-slate-800 font-medium list-disc pl-4">
+                ${item.newPoints.map(pt => `<li>${escapeHtml(pt)}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+          <div class="px-5 py-3.5 bg-amber-50 border-t border-amber-200 flex items-start gap-2.5 text-xs sm:text-sm text-amber-950">
+            <i data-lucide="alert-circle" class="w-4 h-4 text-amber-700 shrink-0 mt-0.5"></i>
+            <p>${escapeHtml(item.trap)}</p>
+          </div>
+        </article>
+      `).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function getFilteredFlashcards() {
+      syncFcOrder();
+      const allMap = new Map(getAllFlashcards().map(c => [c.id, c]));
+      const ordered = state.fcOrder.map(id => allMap.get(id)).filter(Boolean);
+      const q = (state.fcQuery || '').trim().toLowerCase();
+      return ordered.filter(c => {
+        let matchFilter = true;
+        if (state.fcFilter === 'Đến hạn') matchFilter = isCardDueToday(c.id);
+        else if (state.fcFilter === 'Cần ôn lại') matchFilter = state.flashcardStatus[c.id] !== 'mastered';
+        else if (state.fcFilter === 'Tự tạo') matchFilter = !c.isDefault || c.isEdited;
+        else if (state.fcFilter !== 'Tất cả') matchFilter = c.pillar === state.fcFilter;
+        if (!matchFilter) return false;
+        if (!q) return true;
+        const hay = `${c.q} ${c.a} ${c.source} ${c.tip || ''}`.toLowerCase();
+        return hay.includes(q);
+      });
+    }
+
+    function renderFlashcards() {
+      const allCards = getAllFlashcards();
+      const counts = {
+        mastered: allCards.filter(c => state.flashcardStatus[c.id] === 'mastered').length,
+        review: allCards.filter(c => state.flashcardStatus[c.id] === 'review').length,
+        hard: allCards.filter(c => state.flashcardStatus[c.id] === 'hard').length
+      };
+      const newCount = allCards.length - counts.mastered - counts.review - counts.hard;
+      const denom = allCards.length || 1;
+      document.getElementById('fc-prog-mastered').style.width = `${(counts.mastered / denom) * 100}%`;
+      document.getElementById('fc-prog-review').style.width = `${(counts.review / denom) * 100}%`;
+      document.getElementById('fc-prog-hard').style.width = `${(counts.hard / denom) * 100}%`;
+      document.getElementById('fc-stats-strip').innerHTML = `
+        <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Đã thuộc: <strong>${counts.mastered}</strong></span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Cần ôn: <strong>${counts.review}</strong></span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-500"></span>Chưa nhớ: <strong>${counts.hard}</strong></span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-slate-300"></span>Chưa ôn: <strong>${newCount}</strong></span>
+      `;
+
+      // Mode buttons
+      const isStudy = state.fcMode !== 'manage';
+      document.getElementById('btn-fc-mode-study').className = `px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center gap-1.5 ${isStudy ? 'bg-white text-red-800 shadow-xs' : 'text-slate-600 hover:text-slate-900'}`;
+      document.getElementById('btn-fc-mode-manage').className = `px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center gap-1.5 ${!isStudy ? 'bg-white text-red-800 shadow-xs' : 'text-slate-600 hover:text-slate-900'}`;
+      document.getElementById('fc-study-view').classList.toggle('hidden', !isStudy);
+      document.getElementById('fc-manage-view').classList.toggle('hidden', isStudy);
+
+      // Filters
+      const editedOrCustom = allCards.filter(c => !c.isDefault || c.isEdited).length;
+      const dueCount = allCards.filter(c => isCardDueToday(c.id)).length;
+      const filters = [
+        { key: 'Tất cả', label: `Tất cả (${allCards.length})` },
+        { key: 'Đến hạn', label: `Đến hạn (${dueCount})` },
+        { key: 'Cần ôn lại', label: `Cần ôn (${allCards.length - counts.mastered})` },
+        { key: 'Tự tạo', label: `Biên tập (${editedOrCustom})` },
+        ...PILLARS.map(p => ({ key: p.id, label: p.short }))
+      ];
+      document.getElementById('flashcard-filters').innerHTML = filters.map(f => `
+        <button type="button" data-fc-filter="${f.key}" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${state.fcFilter === f.key ? 'bg-red-800 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${escapeHtml(f.label)}</button>
+      `).join('');
+
+      const deck = getFilteredFlashcards();
+      const emptyEl = document.getElementById('flashcard-empty');
+      const stageEl = document.getElementById('flashcard-stage');
+      const ctrlEl = document.getElementById('flashcard-controls');
+
+      // Status map shared
+      const statusMap = {
+        new: { text: 'Chưa ôn', cls: 'bg-slate-100 text-slate-600' },
+        hard: { text: 'Chưa nhớ', cls: 'bg-rose-100 text-rose-800' },
+        review: { text: 'Cần ôn thêm', cls: 'bg-amber-100 text-amber-800' },
+        mastered: { text: 'Đã thuộc', cls: 'bg-emerald-100 text-emerald-800' }
+      };
+
+      if (!deck.length) {
+        document.getElementById('flashcard-counter').textContent = '0 / 0';
+        emptyEl.classList.remove('hidden');
+        stageEl.classList.add('hidden');
+        ctrlEl.classList.add('hidden');
+        document.getElementById('fc-manage-list').innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">Chưa có thẻ nào khớp bộ lọc hiện tại.</div>`;
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      if (state.fcIndex >= deck.length) state.fcIndex = 0;
+      if (state.fcIndex < 0) state.fcIndex = deck.length - 1;
+      document.getElementById('flashcard-counter').textContent = `Thẻ ${state.fcIndex + 1} / ${deck.length}`;
+
+      // Study view render
+      emptyEl.classList.add('hidden');
+      stageEl.classList.remove('hidden');
+      ctrlEl.classList.remove('hidden');
+
+      const card = deck[state.fcIndex];
+      const pillar = PILLARS.find(p => p.id === card.pillar);
+      const status = state.flashcardStatus[card.id] || 'new';
+
+      document.getElementById('fc-pillar-badge').textContent = pillar ? pillar.label : '';
+      const originBadge = document.getElementById('fc-origin-badge');
+      if (!card.isDefault) {
+        originBadge.textContent = 'Tự tạo';
+        originBadge.classList.remove('hidden');
+      } else if (card.isEdited) {
+        originBadge.textContent = 'Đã biên tập';
+        originBadge.classList.remove('hidden');
+      } else {
+        originBadge.classList.add('hidden');
+      }
+
+      const stBadge = document.getElementById('fc-status-badge');
+      const revText = formatNextReviewLabel(card.id);
+      stBadge.textContent = status === 'new' ? 'Chưa ôn • Hôm nay' : `${statusMap[status].text} • ${revText}`;
+      stBadge.className = `text-xs font-semibold px-2.5 py-1 rounded-full ${statusMap[status].cls}`;
+
+      document.getElementById('fc-question').textContent = card.q;
+      document.getElementById('fc-source').textContent = card.source;
+      document.getElementById('fc-answer').textContent = card.a;
+      const tipBox = document.getElementById('fc-tip-box');
+      if (card.tip && card.tip.trim()) {
+        tipBox.innerHTML = `<strong>Mẹo ghi nhớ:</strong> ${escapeHtml(card.tip)}`;
+        tipBox.classList.remove('hidden');
+      } else {
+        tipBox.classList.add('hidden');
+      }
+      document.getElementById('flashcard-inner').classList.toggle('is-flipped', state.fcFlipped);
+
+      // Manage view render
+      document.getElementById('fc-manage-list').innerHTML = deck.map((c, idx) => {
+        const p = PILLARS.find(x => x.id === c.pillar);
+        const st = state.flashcardStatus[c.id] || 'new';
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex flex-col justify-between gap-3 hover:border-red-200 transition">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-red-50 text-red-800">${escapeHtml(p ? p.short : '')}</span>
+                  ${!c.isDefault ? '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">Tự tạo</span>' : (c.isEdited ? '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800">Đã sửa</span>' : '')}
+                </div>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${statusMap[st].cls}">${statusMap[st].text}</span>
+              </div>
+              <p class="text-sm font-bold text-slate-900 leading-snug">${escapeHtml(c.q)}</p>
+              <p class="text-xs text-slate-600 line-clamp-2">${escapeHtml(c.a)}</p>
+              <p class="text-[11px] font-medium text-red-800/90">${escapeHtml(c.source)}</p>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-slate-100">
+              <button type="button" data-fc-study-idx="${idx}" class="text-xs font-semibold text-red-800 hover:text-red-950 inline-flex items-center gap-1 cursor-pointer">
+                <i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Học thẻ
+              </button>
+              <div class="flex items-center gap-1">
+                <button type="button" data-fc-edit-id="${escapeHtml(c.id)}" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">Sửa</button>
+                <button type="button" data-fc-dup-id="${escapeHtml(c.id)}" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">Nhân bản</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderCases() {
+      const allCases = getAllCases();
+      const listEl = document.getElementById('case-list');
+      listEl.innerHTML = allCases.map(c => {
+        const ans = state.caseAnswers[c.id];
+        const active = state.selectedCaseId === c.id;
+        let statusIcon = '<span class="w-2.5 h-2.5 rounded-full bg-slate-300 shrink-0"></span>';
+        if (ans && ans.isCorrect) statusIcon = '<i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i>';
+        else if (ans && !ans.isCorrect) statusIcon = '<i data-lucide="x-circle" class="w-4 h-4 text-rose-600 shrink-0"></i>';
+
+        return `
+          <button type="button" data-select-case="${c.id}" class="w-full text-left p-3 rounded-xl border transition cursor-pointer flex items-start gap-2.5 ${active ? 'bg-red-50 border-red-300 ring-1 ring-red-200' : 'bg-white border-slate-200 hover:bg-slate-50'}">
+            <div class="mt-0.5">${statusIcon}</div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-bold uppercase text-red-800">${escapeHtml(c.code)}</span>
+                <span class="text-[11px] text-slate-400">•</span>
+                <span class="text-[11px] text-slate-500 truncate">${escapeHtml(c.tag)}</span>
+              </div>
+              <p class="text-xs sm:text-sm font-semibold text-slate-900 mt-0.5 line-clamp-2">${escapeHtml(c.title)}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const activeCase = allCases.find(c => c.id === state.selectedCaseId) || allCases[0];
+      const savedAns = state.caseAnswers[activeCase.id];
+      const wb = document.getElementById('case-workbench');
+
+      wb.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-red-800 bg-red-50 px-2.5 py-1 rounded-full">${escapeHtml(activeCase.code)} • ${escapeHtml(activeCase.tag)}</span>
+            <h3 class="text-lg font-bold text-slate-900 mt-2">${escapeHtml(activeCase.title)}</h3>
+          </div>
+          <div class="flex items-center gap-1.5">
+            ${activeCase.isCustom ? `<button type="button" data-edit-case="${escapeHtml(activeCase.id)}" class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-2.5 py-1.5 rounded-lg cursor-pointer"><i data-lucide="pencil" class="w-3.5 h-3.5"></i> Sửa</button>` : ''}
+            ${savedAns ? `<button type="button" id="btn-retry-case" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg cursor-pointer"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Làm lại</button>` : ''}
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm sm:text-base text-slate-800 leading-relaxed">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Bối cảnh vụ việc</p>
+          <p>${escapeHtml(activeCase.scenario)}</p>
+        </div>
+
+        <div class="space-y-2.5">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Chọn phương án xử lý chuẩn nghiệp vụ:</p>
+          ${activeCase.options.map((opt, idx) => {
+            const letter = ['A', 'B', 'C', 'D'][idx];
+            let cls = 'border-slate-200 bg-white hover:border-red-400 hover:bg-red-50/30 text-slate-800';
+            if (savedAns) {
+              if (idx === activeCase.correct) {
+                cls = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
+              } else if (idx === savedAns.selectedIndex && !savedAns.isCorrect) {
+                cls = 'border-rose-500 bg-rose-50 text-rose-950';
+              } else {
+                cls = 'border-slate-200 bg-slate-50/60 text-slate-500';
+              }
+            }
+            return `
+              <button type="button" data-case-option="${idx}" ${savedAns ? 'disabled' : ''} class="w-full text-left p-3.5 rounded-xl border-2 transition flex items-start gap-3 text-sm ${cls} ${savedAns ? 'cursor-default' : 'cursor-pointer'}">
+                <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${letter}</span>
+                <span class="leading-relaxed">${escapeHtml(opt)}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        ${savedAns ? `
+          <div class="rounded-2xl border-2 p-5 space-y-3 ${savedAns.isCorrect ? 'bg-emerald-50/60 border-emerald-300' : 'bg-rose-50/60 border-rose-300'}">
+            <div class="flex items-center gap-2 font-bold text-sm ${savedAns.isCorrect ? 'text-emerald-900' : 'text-rose-900'}">
+              <i data-lucide="${savedAns.isCorrect ? 'check-circle-2' : 'alert-octagon'}" class="w-5 h-5"></i>
+              <span>${savedAns.isCorrect ? 'Chính xác! Phương án xử lý đúng chuẩn quy định mới.' : 'Chưa chính xác. Hãy xem phân tích căn cứ dưới đây:'}</span>
+            </div>
+            ${activeCase.citation ? `
+              <div class="p-3 rounded-xl bg-white/90 border border-slate-200 text-xs sm:text-sm text-slate-900 flex flex-wrap items-start justify-between gap-2">
+                <div class="flex items-start gap-2 flex-1 min-w-[200px]">
+                  <i data-lucide="scale" class="w-4 h-4 text-red-800 shrink-0 mt-0.5"></i>
+                  <div><strong class="text-red-900">Căn cứ điều, khoản, điểm:</strong> ${escapeHtml(activeCase.citation)}</div>
+                </div>
+                <button type="button" data-copy-case-citation="${escapeHtml(activeCase.id)}" class="shrink-0 inline-flex items-center gap-1 text-[11px] font-semibold text-red-800 bg-red-50 hover:bg-red-100 border border-red-200 px-2.5 py-1 rounded-lg transition cursor-pointer">
+                  <i data-lucide="copy" class="w-3 h-3"></i> Sao chép căn cứ
+                </button>
+              </div>
+            ` : ''}
+            <p class="text-sm text-slate-800 leading-relaxed"><strong>Phân tích chuyên gia:</strong> ${escapeHtml(activeCase.explanation)}</p>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950">
+              <strong>Bẫy nghiệp vụ cần tránh:</strong> ${escapeHtml(activeCase.trap)}
+            </div>
+          </div>
+        ` : ''}
+      `;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderLibrary() {
+      const pinDocCount = Array.isArray(state.pinnedDocs) ? state.pinnedDocs.length : 0;
+      const cats = ['Tất cả', `Đã ghim (${pinDocCount})`, 'Kiểm tra - Giám sát', 'Kỷ luật Đảng', 'Công tác cán bộ', 'Ngành Tổ chức', 'Kiểm soát TSTN & PCTN', 'Chuyển đổi số & AI'];
+      document.getElementById('library-filters').innerHTML = cats.map(c => `
+        <button type="button" data-lib-cat="${escapeHtml(c)}" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${state.libFilter === c ? 'bg-red-800 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${escapeHtml(c)}</button>
+      `).join('');
+
+      const q = state.libQuery.trim().toLowerCase();
+      const filtered = LIBRARY_DOCS.filter(d => {
+        const isPinned = Array.isArray(state.pinnedDocs) && state.pinnedDocs.includes(d.id);
+        const matchCat = state.libFilter === 'Tất cả' || (state.libFilter.startsWith('Đã ghim') ? isPinned : d.cat === state.libFilter);
+        const text = `${d.code} ${d.date} ${d.issuer} ${d.cat} ${d.status} ${d.replaces} ${d.summary}`.toLowerCase();
+        return matchCat && (!q || text.includes(q));
+      });
+
+      const tbody = document.getElementById('library-table-body');
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="4" class="py-10 text-center text-sm text-slate-500">Không tìm thấy văn bản phù hợp.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(d => `
+        <tr id="lib-${d.id}" class="hover:bg-slate-50/80 transition">
+          <td class="py-3.5 px-4 align-top whitespace-nowrap">
+            <div class="font-bold text-red-900">${escapeHtml(d.code)}</div>
+            <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(d.date)}</div>
+          </td>
+          <td class="py-3.5 px-4 align-top whitespace-nowrap">
+            <div class="text-xs sm:text-sm font-medium text-slate-800">${escapeHtml(d.issuer)}</div>
+            <span class="inline-block mt-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">${escapeHtml(d.cat)}</span>
+          </td>
+          <td class="py-3.5 px-4 align-top whitespace-nowrap">
+            <span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">${escapeHtml(d.status)}</span>
+            <div class="text-[11px] text-slate-500 mt-1 max-w-[200px] whitespace-normal">${escapeHtml(d.replaces)}</div>
+          </td>
+          <td class="py-3.5 px-4 align-top text-xs sm:text-sm text-slate-700 leading-relaxed min-w-[260px]">
+            <div>${escapeHtml(d.summary)}</div>
+            <div class="mt-2 flex flex-wrap items-center gap-1.5">
+              <button type="button" data-copy-doc-citation="${escapeHtml(d.id)}" class="inline-flex items-center gap-1 text-[11px] font-semibold text-red-800 bg-red-50 hover:bg-red-100 border border-red-200 px-2 py-0.5 rounded-lg transition cursor-pointer">
+                <i data-lucide="copy" class="w-3 h-3"></i> Sao chép trích dẫn
+              </button>
+              <button type="button" data-pin-doc="${escapeHtml(d.id)}" class="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-lg border transition cursor-pointer ${state.pinnedDocs.includes(d.id) ? 'bg-amber-100 text-amber-900 border-amber-300' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'}">
+                <i data-lucide="pin" class="w-3 h-3"></i> ${state.pinnedDocs.includes(d.id) ? 'Đã ghim' : 'Ghim'}
+              </button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      saveState();
+      document.querySelectorAll('[role="tab"]').forEach(btn => {
+        btn.setAttribute('aria-selected', btn.dataset.tab === tabName ? 'true' : 'false');
+      });
+      ['roadmap', 'diff', 'flashcards', 'cases', 'library'].forEach(t => {
+        const panel = document.getElementById(`panel-${t}`);
+        if (panel) panel.classList.toggle('hidden', t !== tabName);
+      });
+      if (tabName === 'roadmap') {
+        renderHeaderAndKPIs();
+        renderRoadmap();
+      } else if (tabName === 'diff') {
+        renderDiff();
+      } else if (tabName === 'flashcards') {
+        renderFlashcards();
+      } else if (tabName === 'cases') {
+        renderCases();
+      } else if (tabName === 'library') {
+        renderLibrary();
+      }
+    }
+
+    // =========================================================
+    // 5. DAILY TIMER LOGIC
+    // =========================================================
+    function updateTimerUI() {
+      const m = String(Math.floor(state.timerSeconds / 60)).padStart(2, '0');
+      const s = String(state.timerSeconds % 60).padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${m}:${s}`;
+      const btn = document.getElementById('btn-timer-toggle');
+      btn.textContent = timerRunning ? 'Tạm dừng' : 'Bắt đầu';
+      document.querySelectorAll('.timer-preset').forEach(b => {
+        const active = Number(b.dataset.preset) === state.timerPreset;
+        b.className = `timer-preset text-[11px] px-1.5 py-0.5 rounded cursor-pointer ${active ? 'bg-amber-500 text-slate-950 font-bold' : 'bg-white/10 hover:bg-white/20 text-white'}`;
+      });
+    }
+
+    function toggleTimer() {
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        updateTimerUI();
+        return;
+      }
+      if (state.timerSeconds <= 0) state.timerSeconds = state.timerPreset * 60;
+      timerRunning = true;
+      updateTimerUI();
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (state.timerSeconds > 0) {
+          state.timerSeconds -= 1;
+          updateTimerUI();
+        } else {
+          clearInterval(timerInterval);
+          timerRunning = false;
+          updateTimerUI();
+          showToast('Chúc mừng! Đồng chí đã hoàn thành phiên học nghiệp vụ hôm nay.');
+        }
+      }, 1000);
+    }
+
+    function resetTimer(minutes) {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      if (minutes) state.timerPreset = minutes;
+      state.timerSeconds = state.timerPreset * 60;
+      saveState();
+      updateTimerUI();
+    }
+
+    // =========================================================
+    // 6. EVENT LISTENERS (DELEGATED & CLEAN)
+    // =========================================================
+    function bindEvents() {
+      // Tab navigation
+      document.querySelectorAll('[role="tab"]').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Jump to next unsolved Case button
+      document.getElementById('btn-jump-case-1').addEventListener('click', () => {
+        const allC = getAllCases();
+        const nextCase = allC.find(c => !state.caseAnswers[c.id]) || allC[0];
+        state.selectedCaseId = nextCase.id;
+        switchTab('cases');
+      });
+
+      // Dark Mode toggle
+      document.getElementById('btn-dark-mode').addEventListener('click', () => {
+        state.darkMode = !state.darkMode;
+        saveState();
+        applyDarkMode();
+        showToast(state.darkMode ? 'Đã bật chế độ Tối dịu mắt.' : 'Đã chuyển về chế độ Sáng.');
+      });
+
+      // Print Progress Report (A4)
+      document.getElementById('btn-print-report').addEventListener('click', () => {
+        window.print();
+      });
+
+      // Timed Quick Quiz Modal (5 random cases / 5 minutes)
+      const quizModal = document.getElementById('quiz-modal');
+      const quizBody = document.getElementById('quiz-body');
+      const quizTimerBadge = document.getElementById('quiz-timer-badge');
+      let quizSession = null;
+      let quizInterval = null;
+
+      const stopQuizTimer = () => {
+        clearInterval(quizInterval);
+        quizInterval = null;
+      };
+      const updateQuizTimer = () => {
+        if (!quizSession) return;
+        const m = String(Math.floor(quizSession.seconds / 60)).padStart(2, '0');
+        const s = String(quizSession.seconds % 60).padStart(2, '0');
+        quizTimerBadge.textContent = `${m}:${s}`;
+      };
+      const finishQuiz = () => {
+        if (!quizSession || quizSession.finished) return;
+        quizSession.finished = true;
+        stopQuizTimer();
+        let score = 0;
+        quizSession.questions.forEach((q, idx) => {
+          if (quizSession.answers[idx] === q.correct) score += 1;
+        });
+        const total = quizSession.questions.length;
+        state.quizHistory = [{ date: getTodayKey(), score, total }, ...(state.quizHistory || [])].slice(0, 20);
+        recordDailyActivity('case');
+        saveState();
+        renderHeaderAndKPIs();
+
+        const pct = total ? Math.round((score / total) * 100) : 0;
+        quizBody.innerHTML = `
+          <div class="p-4 rounded-2xl border-2 text-center space-y-1 ${pct >= 80 ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-amber-50 border-amber-300 text-amber-950'}">
+            <p class="text-xs font-bold uppercase tracking-wider">Kết quả thi thử</p>
+            <p class="text-3xl font-extrabold">${score}/${total} câu (${pct}%)</p>
+            <p class="text-xs">${pct >= 80 ? 'Nắm rất chắc quy định mới 2026!' : 'Xem lại các căn cứ điều, khoản, điểm bên dưới nhé.'}</p>
+          </div>
+          <div class="space-y-3">
+            ${quizSession.questions.map((q, idx) => {
+              const userAns = quizSession.answers[idx];
+              const ok = userAns === q.correct;
+              return `
+                <div class="p-3.5 rounded-xl border ${ok ? 'border-emerald-200 bg-emerald-50/40' : 'border-rose-200 bg-rose-50/40'} space-y-1.5 text-xs sm:text-sm">
+                  <div class="flex items-start gap-2 font-bold">
+                    <span class="${ok ? 'text-emerald-700' : 'text-rose-700'}">${ok ? '✓' : '✗'}</span>
+                    <span>Câu ${idx + 1}: ${escapeHtml(q.title)}</span>
+                  </div>
+                  <p class="text-slate-700"><strong>Đáp án đúng:</strong> ${escapeHtml(q.options[q.correct])}</p>
+                  <p class="text-red-900 font-medium"><strong>Căn cứ:</strong> ${escapeHtml(q.citation || q.tag)}</p>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+            <span class="text-xs text-slate-500">Đã lưu lịch sử: ${state.quizHistory.length} lượt thi gần nhất.</span>
+            <button type="button" id="btn-quiz-restart" class="px-4 py-2 rounded-xl bg-red-800 hover:bg-red-900 text-white text-xs sm:text-sm font-semibold cursor-pointer">Thi đề mới</button>
+          </div>
+        `;
+      };
+
+      const renderQuizQuestion = () => {
+        if (!quizSession || quizSession.finished) return;
+        const idx = quizSession.index;
+        const q = quizSession.questions[idx];
+        const total = quizSession.questions.length;
+        const picked = quizSession.answers[idx];
+        document.getElementById('quiz-meta-label').textContent = `Câu ${idx + 1} / ${total} • ${q.tag}`;
+        quizBody.innerHTML = `
+          <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+            <div class="bg-red-800 h-full transition-all" style="width:${((idx + 1) / total) * 100}%"></div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 leading-relaxed">
+            <p class="font-bold text-slate-900 mb-1.5">${escapeHtml(q.title)}</p>
+            <p>${escapeHtml(q.scenario)}</p>
+          </div>
+          <div class="space-y-2">
+            ${q.options.map((opt, oIdx) => `
+              <button type="button" data-quiz-pick="${oIdx}" class="w-full text-left p-3 rounded-xl border-2 text-xs sm:text-sm flex items-start gap-2.5 transition cursor-pointer ${picked === oIdx ? 'border-red-700 bg-red-50 text-red-950 font-semibold' : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-800'}">
+                <span class="w-5 h-5 rounded bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${['A','B','C','D'][oIdx]}</span>
+                <span>${escapeHtml(opt)}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+            <button type="button" id="btn-quiz-prev" ${idx === 0 ? 'disabled' : ''} class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 disabled:opacity-40 cursor-pointer">Câu trước</button>
+            ${idx === total - 1
+              ? `<button type="button" id="btn-quiz-submit" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold cursor-pointer">Nộp bài & Chấm điểm</button>`
+              : `<button type="button" id="btn-quiz-next" class="px-4 py-2 rounded-xl bg-red-800 hover:bg-red-900 text-white text-xs sm:text-sm font-semibold cursor-pointer">Câu tiếp theo</button>`
+            }
+          </div>
+        `;
+      };
+
+      const startQuiz = () => {
+        const pool = [...getAllCases()];
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        const selected = pool.slice(0, Math.min(5, pool.length));
+        quizSession = { questions: selected, answers: {}, index: 0, seconds: 300, finished: false };
+        quizModal.classList.remove('hidden');
+        quizModal.classList.add('flex');
+        updateQuizTimer();
+        renderQuizQuestion();
+        stopQuizTimer();
+        quizInterval = setInterval(() => {
+          if (!quizSession || quizSession.finished) return;
+          quizSession.seconds -= 1;
+          updateQuizTimer();
+          if (quizSession.seconds <= 0) finishQuiz();
+        }, 1000);
+      };
+
+      document.getElementById('btn-open-quiz').addEventListener('click', startQuiz);
+      document.getElementById('btn-close-quiz').addEventListener('click', () => {
+        stopQuizTimer();
+        quizModal.classList.add('hidden');
+        quizModal.classList.remove('flex');
+      });
+      quizBody.addEventListener('click', (e) => {
+        const pick = e.target.closest('[data-quiz-pick]');
+        if (pick && quizSession && !quizSession.finished) {
+          quizSession.answers[quizSession.index] = Number(pick.dataset.quizPick);
+          renderQuizQuestion();
+          return;
+        }
+        if (e.target.closest('#btn-quiz-prev') && quizSession && quizSession.index > 0) {
+          quizSession.index -= 1;
+          renderQuizQuestion();
+          return;
+        }
+        if (e.target.closest('#btn-quiz-next') && quizSession && quizSession.index < quizSession.questions.length - 1) {
+          quizSession.index += 1;
+          renderQuizQuestion();
+          return;
+        }
+        if (e.target.closest('#btn-quiz-submit')) {
+          finishQuiz();
+          return;
+        }
+        if (e.target.closest('#btn-quiz-restart')) {
+          startQuiz();
+        }
+      });
+
+      // Font Scale toggle (A -> A+ -> A++)
+      document.getElementById('btn-font-scale').addEventListener('click', () => {
+        const order = ['normal', 'large', 'xlarge'];
+        const nextIdx = (order.indexOf(state.fontScale || 'normal') + 1) % order.length;
+        state.fontScale = order[nextIdx];
+        saveState();
+        applyFontScale();
+        const names = { normal: 'Bình thường', large: 'Lớn', xlarge: 'Rất lớn' };
+        showToast(`Đã đổi cỡ chữ đọc: ${names[state.fontScale]}.`);
+      });
+
+      // Timer controls
+      document.getElementById('btn-timer-toggle').addEventListener('click', toggleTimer);
+      document.getElementById('btn-timer-reset').addEventListener('click', () => resetTimer());
+      document.querySelectorAll('.timer-preset').forEach(btn => {
+        btn.addEventListener('click', () => resetTimer(Number(btn.dataset.preset)));
+      });
+
+      // Roadmap delegation
+      document.getElementById('roadmap-weeks-container').addEventListener('click', (e) => {
+        const toggleBtn = e.target.closest('[data-lesson-toggle]');
+        if (toggleBtn) {
+          const id = toggleBtn.dataset.lessonToggle;
+          state.completedLessons[id] = !state.completedLessons[id];
+          if (state.completedLessons[id]) recordDailyActivity('lesson');
+          saveState();
+          renderHeaderAndKPIs();
+          renderRoadmap();
+          showToast(state.completedLessons[id] ? 'Đã đánh dấu hoàn thành chuyên đề.' : 'Đã bỏ đánh dấu hoàn thành.');
+          return;
+        }
+        const noteBtn = e.target.closest('[data-note-toggle]');
+        if (noteBtn) {
+          const box = document.getElementById(`note-box-${noteBtn.dataset.noteToggle}`);
+          if (box) box.classList.toggle('hidden');
+          return;
+        }
+        const jumpBtn = e.target.closest('[data-jump-tab]');
+        if (jumpBtn) {
+          const targetTab = jumpBtn.dataset.jumpTab;
+          const targetId = jumpBtn.dataset.jumpId;
+          if (targetTab === 'cases') state.selectedCaseId = targetId;
+          if (targetTab === 'flashcards') {
+            state.fcFilter = 'Tất cả';
+            const idx = state.fcOrder.indexOf(targetId);
+            if (idx >= 0) state.fcIndex = idx;
+            state.fcFlipped = false;
+          }
+          if (targetTab === 'diff') {
+            state.diffFilter = 'Tất cả';
+            state.diffQuery = '';
+            const searchEl = document.getElementById('diff-search');
+            if (searchEl) searchEl.value = '';
+          }
+          if (targetTab === 'library') {
+            state.libFilter = 'Tất cả';
+            state.libQuery = '';
+            const searchEl = document.getElementById('library-search');
+            if (searchEl) searchEl.value = '';
+          }
+          switchTab(targetTab);
+          if (targetTab === 'diff' || targetTab === 'library') {
+            const domId = targetTab === 'diff' ? `diff-${targetId}` : `lib-${targetId}`;
+            setTimeout(() => {
+              const targetEl = document.getElementById(domId);
+              if (targetEl) {
+                targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                targetEl.classList.add('target-highlight');
+                setTimeout(() => targetEl.classList.remove('target-highlight'), 2800);
+              }
+            }, 60);
+          }
+        }
+      });
+
+      document.getElementById('roadmap-weeks-container').addEventListener('input', (e) => {
+        const ta = e.target.closest('[data-note-input]');
+        if (ta) {
+          state.lessonNotes[ta.dataset.noteInput] = ta.value;
+          saveState();
+        }
+      });
+
+      // Diff filters & search
+      document.getElementById('diff-filters').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-diff-cat]');
+        if (btn) {
+          state.diffFilter = btn.dataset.diffCat;
+          renderDiff();
+        }
+      });
+      document.getElementById('diff-search').addEventListener('input', (e) => {
+        state.diffQuery = e.target.value;
+        renderDiff();
+      });
+      document.getElementById('diff-cards-container').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-pin-diff]');
+        if (!btn) return;
+        const id = btn.dataset.pinDiff;
+        if (!Array.isArray(state.pinnedDiffs)) state.pinnedDiffs = [];
+        if (state.pinnedDiffs.includes(id)) {
+          state.pinnedDiffs = state.pinnedDiffs.filter(x => x !== id);
+          showToast('Đã bỏ ghim mục so sánh.');
+        } else {
+          state.pinnedDiffs.push(id);
+          showToast('Đã ghim mục so sánh để tra cứu nhanh.');
+        }
+        saveState();
+        renderDiff();
+      });
+
+      // Flashcard filters & controls
+      document.getElementById('flashcard-filters').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-fc-filter]');
+        if (btn) {
+          state.fcFilter = btn.dataset.fcFilter;
+          state.fcIndex = 0;
+          state.fcFlipped = false;
+          renderFlashcards();
+        }
+      });
+
+      const flipCard = () => {
+        state.fcFlipped = !state.fcFlipped;
+        renderFlashcards();
+      };
+      document.getElementById('btn-fc-mode-study').addEventListener('click', () => {
+        state.fcMode = 'study';
+        renderFlashcards();
+      });
+      document.getElementById('btn-fc-mode-manage').addEventListener('click', () => {
+        state.fcMode = 'manage';
+        renderFlashcards();
+      });
+      document.getElementById('fc-search-input').addEventListener('input', (e) => {
+        state.fcQuery = e.target.value;
+        state.fcIndex = 0;
+        state.fcFlipped = false;
+        renderFlashcards();
+      });
+
+      const fcModal = document.getElementById('fc-editor-modal');
+      const closeFcEditor = () => {
+        fcModal.classList.add('hidden');
+        fcModal.classList.remove('flex');
+      };
+      const openFcEditor = (cardId) => {
+        const allCards = getAllFlashcards();
+        const existing = cardId ? allCards.find(c => c.id === cardId) : null;
+        document.getElementById('fc-editor-title').textContent = existing ? 'Biên tập thẻ ghi nhớ 3D' : 'Thêm thẻ ghi nhớ 3D mới';
+        document.getElementById('fc-edit-id').value = existing ? existing.id : '';
+        document.getElementById('fc-edit-pillar').value = existing ? existing.pillar : 'discipline';
+        document.getElementById('fc-edit-source').value = existing ? existing.source : '';
+        document.getElementById('fc-edit-q').value = existing ? existing.q : '';
+        document.getElementById('fc-edit-a').value = existing ? existing.a : '';
+        document.getElementById('fc-edit-tip').value = existing ? (existing.tip || '') : '';
+        const restoreBtn = document.getElementById('btn-fc-restore-default');
+        const deleteBtn = document.getElementById('btn-fc-delete-card');
+        if (existing && existing.isDefault && existing.isEdited) {
+          restoreBtn.classList.remove('hidden');
+        } else {
+          restoreBtn.classList.add('hidden');
+        }
+        if (existing && !existing.isDefault) {
+          deleteBtn.classList.remove('hidden');
+        } else {
+          deleteBtn.classList.add('hidden');
+        }
+        fcModal.classList.remove('hidden');
+        fcModal.classList.add('flex');
+      };
+
+      document.getElementById('btn-fc-add').addEventListener('click', () => openFcEditor(null));
+      document.getElementById('btn-close-fc-editor').addEventListener('click', closeFcEditor);
+      document.getElementById('btn-cancel-fc-editor').addEventListener('click', closeFcEditor);
+      document.getElementById('btn-fc-edit-current').addEventListener('click', (e) => {
+        e.stopPropagation();
+        const deck = getFilteredFlashcards();
+        if (!deck.length) return;
+        openFcEditor(deck[state.fcIndex].id);
+      });
+
+      document.getElementById('fc-editor-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('fc-edit-id').value.trim();
+        const payload = {
+          pillar: document.getElementById('fc-edit-pillar').value,
+          source: document.getElementById('fc-edit-source').value.trim(),
+          q: document.getElementById('fc-edit-q').value.trim(),
+          a: document.getElementById('fc-edit-a').value.trim(),
+          tip: document.getElementById('fc-edit-tip').value.trim()
+        };
+        if (!payload.source || !payload.q || !payload.a) {
+          showToast('Vui lòng nhập đầy đủ Căn cứ, Câu hỏi và Đáp án.');
+          return;
+        }
+        const isDefault = FLASHCARDS.some(c => c.id === id);
+        if (id && isDefault) {
+          state.cardOverrides[id] = payload;
+          showToast('Đã cập nhật nội dung thẻ mặc định.');
+        } else if (id) {
+          const idx = state.customCards.findIndex(c => c.id === id);
+          if (idx >= 0) state.customCards[idx] = { ...state.customCards[idx], ...payload };
+          showToast('Đã lưu thay đổi thẻ tự tạo.');
+        } else {
+          const newId = 'custom_' + Date.now();
+          state.customCards.push({ id: newId, ...payload });
+          syncFcOrder();
+          state.fcFilter = 'Tất cả';
+          state.fcQuery = '';
+          document.getElementById('fc-search-input').value = '';
+          const newDeck = getFilteredFlashcards();
+          state.fcIndex = Math.max(0, newDeck.findIndex(c => c.id === newId));
+          state.fcFlipped = false;
+          showToast('Đã thêm thẻ ghi nhớ 3D mới!');
+        }
+        saveState();
+        renderHeaderAndKPIs();
+        closeFcEditor();
+        renderFlashcards();
+      });
+
+      document.getElementById('btn-fc-restore-default').addEventListener('click', () => {
+        const id = document.getElementById('fc-edit-id').value.trim();
+        if (id && state.cardOverrides[id]) {
+          delete state.cardOverrides[id];
+          saveState();
+          renderHeaderAndKPIs();
+          closeFcEditor();
+          renderFlashcards();
+          showToast('Đã khôi phục thẻ về nội dung chuẩn gốc.');
+        }
+      });
+
+      document.getElementById('btn-fc-delete-card').addEventListener('click', () => {
+        const id = document.getElementById('fc-edit-id').value.trim();
+        if (!id) return;
+        state.customCards = state.customCards.filter(c => c.id !== id);
+        state.fcOrder = state.fcOrder.filter(x => x !== id);
+        delete state.flashcardStatus[id];
+        state.fcIndex = 0;
+        state.fcFlipped = false;
+        saveState();
+        renderHeaderAndKPIs();
+        closeFcEditor();
+        renderFlashcards();
+        showToast('Đã xóa thẻ tự tạo khỏi bộ thẻ.');
+      });
+
+      document.getElementById('fc-manage-list').addEventListener('click', (e) => {
+        const studyBtn = e.target.closest('[data-fc-study-idx]');
+        if (studyBtn) {
+          state.fcIndex = Number(studyBtn.dataset.fcStudyIdx);
+          state.fcFlipped = false;
+          state.fcMode = 'study';
+          renderFlashcards();
+          return;
+        }
+        const editBtn = e.target.closest('[data-fc-edit-id]');
+        if (editBtn) {
+          openFcEditor(editBtn.dataset.fcEditId);
+          return;
+        }
+        const dupBtn = e.target.closest('[data-fc-dup-id]');
+        if (dupBtn) {
+          const orig = getAllFlashcards().find(c => c.id === dupBtn.dataset.fcDupId);
+          if (!orig) return;
+          const newId = 'custom_' + Date.now();
+          state.customCards.push({
+            id: newId,
+            pillar: orig.pillar,
+            source: orig.source,
+            q: orig.q + ' (Bản sao)',
+            a: orig.a,
+            tip: orig.tip || ''
+          });
+          syncFcOrder();
+          saveState();
+          renderHeaderAndKPIs();
+          renderFlashcards();
+          showToast('Đã nhân bản thẻ để đồng chí biên tập riêng.');
+        }
+      });
+
+      document.getElementById('flashcard-inner').addEventListener('click', flipCard);
+      document.getElementById('flashcard-inner').addEventListener('keydown', (e) => {
+        if (e.code === 'Space' || e.code === 'Enter') {
+          e.preventDefault();
+          flipCard();
+        }
+      });
+      document.getElementById('btn-fc-flip').addEventListener('click', flipCard);
+
+      document.getElementById('btn-fc-prev').addEventListener('click', () => {
+        state.fcIndex -= 1;
+        state.fcFlipped = false;
+        renderFlashcards();
+      });
+      document.getElementById('btn-fc-next').addEventListener('click', () => {
+        state.fcIndex += 1;
+        state.fcFlipped = false;
+        renderFlashcards();
+      });
+
+      document.getElementById('btn-shuffle-cards').addEventListener('click', () => {
+        for (let i = state.fcOrder.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [state.fcOrder[i], state.fcOrder[j]] = [state.fcOrder[j], state.fcOrder[i]];
+        }
+        state.fcIndex = 0;
+        state.fcFlipped = false;
+        renderFlashcards();
+        showToast('Đã xáo trộn ngẫu nhiên bộ thẻ ghi nhớ.');
+      });
+
+      document.querySelectorAll('.fc-rate-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const deck = getFilteredFlashcards();
+          if (!deck.length) return;
+          const card = deck[state.fcIndex];
+          const rate = btn.dataset.rate;
+          state.flashcardStatus[card.id] = rate;
+          updateCardSchedule(card.id, rate);
+          recordDailyActivity('card');
+          saveState();
+          renderHeaderAndKPIs();
+          state.fcFlipped = false;
+          const newDeck = getFilteredFlashcards();
+          if (state.fcFilter === 'Cần ôn lại' && rate === 'mastered') {
+            state.fcIndex = newDeck.length ? state.fcIndex % newDeck.length : 0;
+          } else {
+            state.fcIndex = newDeck.length ? (state.fcIndex + 1) % newDeck.length : 0;
+          }
+          renderFlashcards();
+          const labels = { hard: 'Đã đánh dấu Chưa nhớ', review: 'Đã đánh dấu Cần ôn thêm', mastered: 'Tuyệt vời! Đã đánh dấu Đã thuộc' };
+          showToast(labels[rate]);
+        });
+      });
+
+      // Keyboard navigation & quick grading (1/2/3) for flashcards tab
+      document.addEventListener('keydown', (e) => {
+        if (state.activeTab !== 'flashcards' || state.fcMode === 'manage') return;
+        const modalOpen = !document.getElementById('fc-editor-modal').classList.contains('hidden');
+        if (modalOpen) return;
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+        if (e.key === 'ArrowRight') {
+          state.fcIndex += 1;
+          state.fcFlipped = false;
+          renderFlashcards();
+        } else if (e.key === 'ArrowLeft') {
+          state.fcIndex -= 1;
+          state.fcFlipped = false;
+          renderFlashcards();
+        } else if (e.key === '1' || e.key === '2' || e.key === '3') {
+          const map = { '1': 'hard', '2': 'review', '3': 'mastered' };
+          const btn = document.querySelector(`.fc-rate-btn[data-rate="${map[e.key]}"]`);
+          if (btn) btn.click();
+        }
+      });
+
+      // Case Study delegation
+      document.getElementById('case-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-select-case]');
+        if (btn) {
+          state.selectedCaseId = btn.dataset.selectCase;
+          saveState();
+          renderCases();
+        }
+      });
+
+      document.getElementById('case-workbench').addEventListener('click', (e) => {
+        const optBtn = e.target.closest('[data-case-option]');
+        if (optBtn) {
+          const activeCase = getAllCases().find(c => c.id === state.selectedCaseId);
+          if (!activeCase || state.caseAnswers[activeCase.id]) return;
+          const idx = Number(optBtn.dataset.caseOption);
+          const isCorrect = idx === activeCase.correct;
+          state.caseAnswers[activeCase.id] = { selectedIndex: idx, isCorrect };
+          recordDailyActivity('case');
+          saveState();
+          renderHeaderAndKPIs();
+          renderCases();
+          showToast(isCorrect ? 'Chính xác! Đã cập nhật điểm năng lực.' : 'Chưa đúng — hãy xem phân tích căn cứ bên dưới.');
+          return;
+        }
+        const copyCaseBtn = e.target.closest('[data-copy-case-citation]');
+        if (copyCaseBtn) {
+          const item = getAllCases().find(x => x.id === copyCaseBtn.dataset.copyCaseCitation);
+          if (item && item.citation) {
+            copyTextToClipboard(item.citation, 'Đã sao chép căn cứ điều, khoản, điểm.');
+          }
+          return;
+        }
+        if (e.target.closest('#btn-retry-case')) {
+          delete state.caseAnswers[state.selectedCaseId];
+          saveState();
+          renderHeaderAndKPIs();
+          renderCases();
+        }
+      });
+
+      // Custom Case Editor Modal
+      const ceModal = document.getElementById('case-editor-modal');
+      const closeCeModal = () => {
+        ceModal.classList.add('hidden');
+        ceModal.classList.remove('flex');
+      };
+      const openCeModal = (caseId) => {
+        const existing = caseId ? state.customCases.find(c => c.id === caseId) : null;
+        document.getElementById('case-editor-title').textContent = existing ? 'Chỉnh sửa tình huống riêng' : 'Thêm tình huống thực chiến riêng';
+        document.getElementById('ce-id').value = existing ? existing.id : '';
+        document.getElementById('ce-pillar').value = existing ? existing.pillar : 'discipline';
+        document.getElementById('ce-tag').value = existing ? existing.tag : '';
+        document.getElementById('ce-title').value = existing ? existing.title : '';
+        document.getElementById('ce-scenario').value = existing ? existing.scenario : '';
+        document.getElementById('ce-opt-0').value = existing ? (existing.options[0] || '') : '';
+        document.getElementById('ce-opt-1').value = existing ? (existing.options[1] || '') : '';
+        document.getElementById('ce-opt-2').value = existing ? (existing.options[2] || '') : '';
+        document.getElementById('ce-opt-3').value = existing ? (existing.options[3] || '') : '';
+        document.getElementById('ce-correct').value = existing ? String(existing.correct) : '0';
+        document.getElementById('ce-citation').value = existing ? (existing.citation || '') : '';
+        document.getElementById('ce-explanation').value = existing ? existing.explanation : '';
+        document.getElementById('ce-trap').value = existing ? (existing.trap || '') : '';
+        const delBtn = document.getElementById('btn-ce-delete');
+        if (existing) delBtn.classList.remove('hidden');
+        else delBtn.classList.add('hidden');
+        ceModal.classList.remove('hidden');
+        ceModal.classList.add('flex');
+      };
+
+      document.getElementById('btn-case-add').addEventListener('click', () => openCeModal(null));
+      document.getElementById('btn-close-case-editor').addEventListener('click', closeCeModal);
+      document.getElementById('btn-cancel-case-editor').addEventListener('click', closeCeModal);
+
+      document.getElementById('case-workbench').addEventListener('click', (e) => {
+        const editBtn = e.target.closest('[data-edit-case]');
+        if (editBtn) openCeModal(editBtn.dataset.editCase);
+      });
+
+      document.getElementById('case-editor-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const opts = [
+          document.getElementById('ce-opt-0').value.trim(),
+          document.getElementById('ce-opt-1').value.trim(),
+          document.getElementById('ce-opt-2').value.trim(),
+          document.getElementById('ce-opt-3').value.trim()
+        ].filter(Boolean);
+        let correctIdx = Number(document.getElementById('ce-correct').value);
+        if (correctIdx >= opts.length) correctIdx = 0;
+
+        const id = document.getElementById('ce-id').value.trim();
+        const payload = {
+          pillar: document.getElementById('ce-pillar').value,
+          tag: document.getElementById('ce-tag').value.trim(),
+          title: document.getElementById('ce-title').value.trim(),
+          scenario: document.getElementById('ce-scenario').value.trim(),
+          options: opts,
+          correct: correctIdx,
+          citation: document.getElementById('ce-citation').value.trim(),
+          explanation: document.getElementById('ce-explanation').value.trim(),
+          trap: document.getElementById('ce-trap').value.trim() || 'Đối chiếu kỹ căn cứ điều, khoản, điểm trước khi kết luận.'
+        };
+        if (id) {
+          const idx = state.customCases.findIndex(c => c.id === id);
+          if (idx >= 0) payload.code = state.customCases[idx].code;
+          if (idx >= 0) state.customCases[idx] = { id, ...payload };
+          delete state.caseAnswers[id];
+          showToast('Đã cập nhật tình huống riêng.');
+        } else {
+          const newId = 'custom_case_' + Date.now();
+          const num = String(CASES.length + state.customCases.length + 1).padStart(2, '0');
+          state.customCases.push({ id: newId, code: `Tình huống ${num}`, ...payload });
+          state.selectedCaseId = newId;
+          showToast('Đã thêm tình huống thực chiến mới!');
+        }
+        saveState();
+        closeCeModal();
+        renderHeaderAndKPIs();
+        renderCases();
+      });
+
+      document.getElementById('btn-ce-delete').addEventListener('click', () => {
+        const id = document.getElementById('ce-id').value.trim();
+        if (!id) return;
+        state.customCases = state.customCases.filter(c => c.id !== id);
+        delete state.caseAnswers[id];
+        state.selectedCaseId = CASES[0].id;
+        saveState();
+        closeCeModal();
+        renderHeaderAndKPIs();
+        renderCases();
+        showToast('Đã xóa tình huống riêng.');
+      });
+
+      // Library filters & search
+      document.getElementById('library-filters').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-lib-cat]');
+        if (btn) {
+          state.libFilter = btn.dataset.libCat;
+          renderLibrary();
+        }
+      });
+      document.getElementById('library-search').addEventListener('input', (e) => {
+        state.libQuery = e.target.value;
+        renderLibrary();
+      });
+      document.getElementById('library-table-body').addEventListener('click', (e) => {
+        const pinBtn = e.target.closest('[data-pin-doc]');
+        if (pinBtn) {
+          const id = pinBtn.dataset.pinDoc;
+          if (!Array.isArray(state.pinnedDocs)) state.pinnedDocs = [];
+          if (state.pinnedDocs.includes(id)) {
+            state.pinnedDocs = state.pinnedDocs.filter(x => x !== id);
+            showToast('Đã bỏ ghim văn bản.');
+          } else {
+            state.pinnedDocs.push(id);
+            showToast('Đã ghim văn bản để tra cứu nhanh.');
+          }
+          saveState();
+          renderLibrary();
+          return;
+        }
+        const btn = e.target.closest('[data-copy-doc-citation]');
+        if (!btn) return;
+        const d = LIBRARY_DOCS.find(x => x.id === btn.dataset.copyDocCitation);
+        if (d) {
+          copyTextToClipboard(`${d.code} (ban hành ${d.date}, ${d.issuer}) - ${d.status}: ${d.summary}`, 'Đã sao chép trích dẫn văn bản.');
+        }
+      });
+
+      // Export Progress JSON
+      document.getElementById('btn-export-progress').addEventListener('click', () => {
+        const payload = JSON.stringify({
+          exportedAt: new Date().toISOString(),
+          completedLessons: state.completedLessons,
+          lessonNotes: state.lessonNotes,
+          flashcardStatus: state.flashcardStatus,
+          caseAnswers: state.caseAnswers,
+          studyDates: state.studyDates,
+          dailyLog: state.dailyLog,
+          customCards: state.customCards,
+          cardOverrides: state.cardOverrides,
+          cardSchedule: state.cardSchedule,
+          pinnedDiffs: state.pinnedDiffs,
+          pinnedDocs: state.pinnedDocs,
+          fontScale: state.fontScale,
+          customCases: state.customCases,
+          darkMode: state.darkMode,
+          quizHistory: state.quizHistory
+        }, null, 2);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(payload).then(() => {
+            showToast('Đã sao chép dữ liệu tiến độ (JSON) vào bộ nhớ tạm.');
+          }).catch(() => fallbackCopy(payload));
+        } else {
+          fallbackCopy(payload);
+        }
+      });
+
+      // Import Modal
+      const importModal = document.getElementById('import-modal');
+      const importInput = document.getElementById('import-json-input');
+      const closeImport = () => {
+        importModal.classList.add('hidden');
+        importModal.classList.remove('flex');
+      };
+      document.getElementById('btn-open-import').addEventListener('click', () => {
+        importInput.value = '';
+        importModal.classList.remove('hidden');
+        importModal.classList.add('flex');
+      });
+      document.getElementById('btn-close-import').addEventListener('click', closeImport);
+      document.getElementById('btn-cancel-import').addEventListener('click', closeImport);
+      document.getElementById('btn-confirm-import').addEventListener('click', () => {
+        try {
+          const parsed = JSON.parse(importInput.value.trim());
+          if (!parsed || typeof parsed !== 'object') throw new Error('Invalid');
+          state.completedLessons = parsed.completedLessons || {};
+          state.lessonNotes = parsed.lessonNotes || {};
+          state.flashcardStatus = parsed.flashcardStatus || {};
+          state.caseAnswers = parsed.caseAnswers || {};
+          state.studyDates = Array.isArray(parsed.studyDates) ? parsed.studyDates : [];
+          state.dailyLog = parsed.dailyLog || {};
+          state.customCards = Array.isArray(parsed.customCards) ? parsed.customCards : [];
+          state.cardOverrides = (parsed.cardOverrides && typeof parsed.cardOverrides === 'object') ? parsed.cardOverrides : {};
+          state.cardSchedule = (parsed.cardSchedule && typeof parsed.cardSchedule === 'object') ? parsed.cardSchedule : {};
+          state.pinnedDiffs = Array.isArray(parsed.pinnedDiffs) ? parsed.pinnedDiffs : [];
+          state.pinnedDocs = Array.isArray(parsed.pinnedDocs) ? parsed.pinnedDocs : [];
+          state.fontScale = ['normal', 'large', 'xlarge'].includes(parsed.fontScale) ? parsed.fontScale : 'normal';
+          state.customCases = Array.isArray(parsed.customCases) ? parsed.customCases : [];
+          state.darkMode = !!parsed.darkMode;
+          state.quizHistory = Array.isArray(parsed.quizHistory) ? parsed.quizHistory.slice(0, 20) : [];
+          applyDarkMode();
+          applyFontScale();
+          syncFcOrder();
+          saveState();
+          closeImport();
+          switchTab(state.activeTab || 'roadmap');
+          showToast('Đã khôi phục toàn bộ tiến độ học tập thành công.');
+        } catch (err) {
+          showToast('Chuỗi JSON không hợp lệ. Vui lòng kiểm tra lại.');
+        }
+      });
+
+      // Global Quick Search (Ctrl+K)
+      const qsModal = document.getElementById('quick-search-modal');
+      const qsInput = document.getElementById('quick-search-input');
+      const qsResults = document.getElementById('quick-search-results');
+
+      const renderQuickSearch = (query) => {
+        const q = (query || '').trim().toLowerCase();
+        const items = [];
+        ROADMAP_WEEKS.flatMap(w => w.lessons).forEach(l => {
+          items.push({ type: 'Lộ trình', tab: 'roadmap', id: l.id, title: l.title, sub: l.summary });
+        });
+        DIFF_ITEMS.forEach(d => {
+          items.push({ type: 'Cũ - Mới', tab: 'diff', id: d.id, title: d.title, sub: d.trap });
+        });
+        getAllFlashcards().forEach(c => {
+          items.push({ type: 'Thẻ 3D', tab: 'flashcards', id: c.id, title: c.q, sub: c.source });
+        });
+        getAllCases().forEach(c => {
+          items.push({ type: 'Tình huống', tab: 'cases', id: c.id, title: `${c.code}: ${c.title}`, sub: c.citation || c.tag });
+        });
+        LIBRARY_DOCS.forEach(d => {
+          items.push({ type: 'Văn bản', tab: 'library', id: d.id, title: `${d.code} (${d.date})`, sub: d.summary });
+        });
+
+        const matched = q
+          ? items.filter(it => `${it.type} ${it.title} ${it.sub}`.toLowerCase().includes(q)).slice(0, 15)
+          : items.slice(0, 8);
+
+        if (!matched.length) {
+          qsResults.innerHTML = `<div class="p-6 text-center text-sm text-slate-500">Không tìm thấy kết quả cho "${escapeHtml(query)}".</div>`;
+          return;
+        }
+        qsResults.innerHTML = matched.map(it => `
+          <button type="button" data-qs-tab="${it.tab}" data-qs-id="${escapeHtml(it.id)}" class="w-full text-left p-3 rounded-xl hover:bg-red-50 transition flex items-start justify-between gap-3 cursor-pointer">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">${escapeHtml(it.type)}</span>
+                <span class="text-sm font-semibold text-slate-900 truncate">${escapeHtml(it.title)}</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5 line-clamp-1">${escapeHtml(it.sub)}</p>
+            </div>
+            <i data-lucide="corner-down-left" class="w-4 h-4 text-slate-400 shrink-0 mt-1"></i>
+          </button>
+        `).join('');
+        if (window.lucide) lucide.createIcons();
+      };
+
+      const openQuickSearch = () => {
+        qsModal.classList.remove('hidden');
+        qsModal.classList.add('flex');
+        qsInput.value = '';
+        renderQuickSearch('');
+        setTimeout(() => qsInput.focus(), 40);
+      };
+      const closeQuickSearch = () => {
+        qsModal.classList.add('hidden');
+        qsModal.classList.remove('flex');
+      };
+
+      document.getElementById('btn-open-quick-search').addEventListener('click', openQuickSearch);
+      document.getElementById('btn-close-quick-search').addEventListener('click', closeQuickSearch);
+      qsModal.addEventListener('click', (e) => {
+        if (e.target === qsModal) closeQuickSearch();
+      });
+      qsInput.addEventListener('input', (e) => renderQuickSearch(e.target.value));
+      qsResults.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-qs-tab]');
+        if (!btn) return;
+        const t = btn.dataset.qsTab;
+        const id = btn.dataset.qsId;
+        closeQuickSearch();
+        if (t === 'cases') state.selectedCaseId = id;
+        if (t === 'flashcards') {
+          state.fcMode = 'study';
+          state.fcFilter = 'Tất cả';
+          state.fcQuery = '';
+          document.getElementById('fc-search-input').value = '';
+          syncFcOrder();
+          const idx = state.fcOrder.indexOf(id);
+          if (idx >= 0) state.fcIndex = idx;
+          state.fcFlipped = false;
+        }
+        if (t === 'diff') {
+          state.diffFilter = 'Tất cả';
+          state.diffQuery = '';
+          document.getElementById('diff-search').value = '';
+        }
+        if (t === 'library') {
+          state.libFilter = 'Tất cả';
+          state.libQuery = '';
+          document.getElementById('library-search').value = '';
+        }
+        switchTab(t);
+        if (t === 'diff' || t === 'library') {
+          setTimeout(() => {
+            const el = document.getElementById(t === 'diff' ? `diff-${id}` : `lib-${id}`);
+            if (el) {
+              el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              el.classList.add('target-highlight');
+              setTimeout(() => el.classList.remove('target-highlight'), 2800);
+            }
+          }, 60);
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          openQuickSearch();
+        } else if (e.key === 'Escape' && !qsModal.classList.contains('hidden')) {
+          closeQuickSearch();
+        }
+      });
+
+      // Reset Modal
+      const modal = document.getElementById('reset-modal');
+      document.getElementById('btn-open-reset').addEventListener('click', () => {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+      document.getElementById('btn-cancel-reset').addEventListener('click', () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+      document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        state = cloneDefaultState();
+        state.fcOrder = FLASHCARDS.map(c => c.id);
+        saveState();
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        applyDarkMode();
+        applyFontScale();
+        updateTimerUI();
+        switchTab('roadmap');
+        showToast('Đã đặt lại toàn bộ tiến độ học tập.');
+      });
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || 'Đã sao chép dữ liệu tiến độ (JSON) vào bộ nhớ tạm.');
+      } catch (e) {
+        showToast('Không thể sao chép tự động trên trình duyệt này.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================
+    // 7. INIT
+    // =========================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      applyDarkMode();
+      applyFontScale();
+      bindEvents();
+      updateTimerUI();
+      switchTab(state.activeTab || 'roadmap');
+      if (window.lucide) lucide.createIcons();
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    });
+  </script>
+</body>
+</html>
